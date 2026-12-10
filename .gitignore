@@ -39,3 +39,19 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# PWA
+/public/sw.js
+
+/dist/
+/.idea/
+/.junie/
+/.gemini/
+/.aiassistant/
+/.agent/
+/.vscode/
+/.claude/
+/local-changes.md
+/GEMINI.md
+/AGENTS.md
+/CLAUDE.md
