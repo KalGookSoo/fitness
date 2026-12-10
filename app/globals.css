@@ -24,3 +24,13 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* 정적 페이지 공통 블록 CSS(components/static-page/static-page.css)의 색을 사이트 테마(라이트·다크)에 맞춘다. */
+.ss-page.ss-page--theme {
+  --ss-accent: #f2b705;
+  --ss-accent-text: #171717;
+  --ss-text: var(--foreground);
+  --ss-muted: color-mix(in srgb, var(--foreground) 65%, transparent);
+  --ss-border: color-mix(in srgb, var(--foreground) 18%, transparent);
+  --ss-surface: color-mix(in srgb, var(--foreground) 6%, transparent);
+}
