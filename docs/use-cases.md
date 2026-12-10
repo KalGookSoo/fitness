@@ -6,7 +6,7 @@
 
 ## 범위와 구성
 
-- Next.js 사용자 웹앱이며 공유 백엔드 `seesaw-api`를 사용한다. 콘텐츠·계정·권한은 API가 관리한다.
+- Next.js 사용자 웹앱이며 Vercel에 배포하고, 공유 백엔드 `seesaw-api`를 사용한다. 콘텐츠·계정·권한은 API가 관리한다.
 - 웹앱은 환경 변수 `SITE_DOMAIN`(`fitness.seesaw.me.kr`)으로 `GET /api/sites/by-domain/{domainName}`를 조회해 자기 사이트를 식별한다.
 - 인증은 네이버 OAuth 2.0만 사용한다. 인가 코드를 웹 서버에서 네이버 액세스 토큰으로 교환하고 `POST /api/oauth2/naver/token`에 사이트 식별자와 함께 전달한다. 최초 인증 시 API가 계정과 해당 사이트의 `ROLE_USER`를 만든다.
 - 사이트 설정, 카테고리 생성·권한 설정, 운영진 위임은 seesaw-console의 범위이며 이 웹앱에서 다루지 않는다.
@@ -108,4 +108,4 @@ flowchart TD
 - 카테고리 구성과 카테고리별 읽기·쓰기 권한.
 - 운동 기록 양식(UC-12)을 별도 구조로 둘지, 일반 게시글로 둘지.
 - 네이버 지도 사용 범위(UC-13). 환경 변수에 지도 키가 있으나 기능은 미정.
-- 운영 배포 환경과 쿠키·CORS 정책 검증.
+- Vercel 배포 환경에서 쿠키·CORS 정책 검증.

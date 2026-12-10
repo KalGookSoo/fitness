@@ -36,7 +36,7 @@ Free Weight Labs는 seesaw 플랫폼의 사이트 중 하나입니다. 계정·�
 
 ## 배포
 
-배포 환경은 미정입니다. 배포 시 위 환경 변수를 설정하고, 운영 콜백 URL `https://fitness.seesaw.me.kr/oauth2/callback`을 네이버 개발자센터에 등록합니다. 운영 API의 쿠키·CORS 정책과 도메인 설정은 배포 환경에서 확인해야 합니다.
+Vercel에 배포합니다. Vercel 프로젝트에 위 환경 변수를 설정하고, 운영 콜백 URL `https://fitness.seesaw.me.kr/oauth2/callback`을 네이버 개발자센터에 등록합니다. 운영 API의 쿠키·CORS 정책과 도메인 설정은 배포 환경에서 확인해야 합니다.
 
 ## 문서
 
