@@ -20,7 +20,7 @@ export type EventSummary = Readonly<{
   status: 'TENTATIVE' | 'CONFIRMED' | 'CANCELLED' | null
 }>
 
-async function authHeaders(): Promise<HeadersInit> {
+export async function authHeaders(): Promise<HeadersInit> {
   const accessToken = (await cookies()).get('SEESAW_ACCESS_TOKEN')?.value
   return accessToken ? { Accept: 'application/json', Authorization: `Bearer ${accessToken}` } : { Accept: 'application/json' }
 }
