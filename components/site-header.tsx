@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { fetchCurrentUser } from '../lib/auth'
+import { NavGroup } from './nav-group'
 import { attachmentUrl, buildMenu, categoryHref, fetchSite, type MenuItem } from '../lib/site'
 
 function MenuLink({ item, className }: { item: MenuItem; className: string }) {
@@ -57,24 +58,17 @@ export async function SiteHeader() {
         <nav aria-label="사이트 메뉴" className="mx-auto hidden lg:block">
           <ul className="flex items-center gap-0.5 rounded-full border border-white/15 bg-white/[0.04] p-1 text-[0.8125rem] font-medium">
             {menu.map((item) => (
-              <li key={item.id} className="group relative">
-                {item.type === 'NONE' ? (
-                  <>
-                    <span className="flex cursor-default items-center gap-1 rounded-full px-3.5 py-1.5 text-paper/80 group-hover:bg-white/10 group-focus-within:bg-white/10">
-                      {item.name}<span aria-hidden="true" className="font-mono text-[0.65rem] text-paper/40">+</span>
-                    </span>
-                    {item.children.length > 0 ? (
-                      <ul className="invisible absolute left-1/2 top-full mt-2 min-w-48 -translate-x-1/2 border border-white/15 bg-[#111] p-1 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                        {item.children.map((child) => (
-                          <li key={child.id}><MenuLink item={child} className="block px-3 py-2.5 text-paper/80 hover:bg-accent hover:text-ink" /></li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </>
-                ) : (
-                  <MenuLink item={item} className="block rounded-full px-3.5 py-1.5 text-paper/80 hover:bg-white/10 hover:text-paper" />
-                )}
-              </li>
+              item.type === 'NONE' ? (
+                <NavGroup key={item.id} label={item.name}>
+                  <ul className="min-w-48 border border-white/15 bg-[#111] p-1">
+                    {item.children.map((child) => (
+                      <li key={child.id}><MenuLink item={child} className="block px-3 py-2.5 text-paper/80 hover:bg-accent hover:text-ink focus-visible:bg-accent focus-visible:text-ink focus-visible:outline-none" /></li>
+                    ))}
+                  </ul>
+                </NavGroup>
+              ) : (
+                <li key={item.id}><MenuLink item={item} className="block rounded-full px-3.5 py-1.5 text-paper/80 hover:bg-white/10 hover:text-paper" /></li>
+              )
             ))}
           </ul>
         </nav>
