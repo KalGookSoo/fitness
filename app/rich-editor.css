@@ -1,0 +1,31 @@
+/* 깃헙식 위지윅 편집기 (seesaw-console 편집기 스타일을 프리웨이트 연구소 색으로 옮김) */
+.rich-editor { border: 1px solid rgb(0 0 0 / .15); border-radius: .75rem; background: #fff; cursor: text; }
+.rich-editor:focus-within { border-color: #f2b705; box-shadow: 0 0 0 3px rgb(242 183 5 / .25); }
+.rich-editor.is-disabled { opacity: .7; }
+.rich-editor-toolbar { position: sticky; top: 4.1rem; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: .125rem; padding: .375rem .5rem; border-bottom: 1px solid #e5e5e2; border-radius: .75rem .75rem 0 0; background: #f7f7f5; }
+.rich-editor-toolbar.is-table { position: static; border-radius: 0; background: #fbfbfa; }
+.rich-editor-heading { height: 1.875rem; margin-right: .25rem; padding: 0 .375rem; border: 1px solid transparent; border-radius: .375rem; background: transparent; font: inherit; font-size: .8125rem; cursor: pointer; }
+.rich-editor-heading:hover { border-color: rgb(0 0 0 / .15); background: #fff; }
+.rich-editor-tool { display: inline-grid; place-items: center; width: 1.875rem; height: 1.875rem; padding: 0; border: 0; border-radius: .375rem; background: transparent; color: #4a4a46; cursor: pointer; }
+.rich-editor-tool:hover:not(:disabled) { background: #ecece8; color: #171717; }
+.rich-editor-tool.is-active { background: #fdf1c7; color: #9a7300; }
+.rich-editor-tool:focus-visible, .rich-editor-heading:focus-visible { outline: 2px solid #f2b705; outline-offset: 1px; }
+.rich-editor-tool:disabled { opacity: .35; cursor: not-allowed; }
+.rich-editor-divider { width: 1px; height: 1.25rem; margin: 0 .25rem; background: #dcdcd8; }
+.rich-editor-spacer { flex: 1; }
+.rich-editor-table-size, .rich-editor-table-limit { margin-right: .5rem; color: rgb(0 0 0 / .55); font-size: .75rem; }
+.rich-editor-table-limit { color: #b45309; }
+.rich-editor-link { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem; padding: .5rem; border-bottom: 1px solid #e5e5e2; background: #fff; }
+.rich-editor-link input { flex: 1; min-width: 12rem; min-height: 2rem; padding: 0 .625rem; border: 1px solid rgb(0 0 0 / .15); border-radius: .5rem; font: inherit; font-size: .875rem; outline: none; }
+.rich-editor-link input:focus { border-color: #f2b705; }
+.rich-editor-link button { min-height: 2rem; padding: 0 .75rem; border: 1px solid rgb(0 0 0 / .15); border-radius: 999px; background: #fff; font-size: .8125rem; font-weight: 700; cursor: pointer; }
+.rich-editor-link button.is-primary { border-color: #f2b705; background: #f2b705; }
+.rich-editor-link-hint { flex-basis: 100%; margin: 0; color: rgb(0 0 0 / .55); font-size: .75rem; }
+.rich-editor-link-error { flex-basis: 100%; margin: 0; color: #b91c1c; font-size: .75rem; }
+.rich-editor-content { min-height: 16rem; padding: 1rem; outline: none; --ss-accent: #9a7300; }
+.rich-editor-content.is-table { min-height: 0; }
+.rich-editor-content p.is-editor-empty:first-child::before { content: attr(data-placeholder); float: left; height: 0; color: #8f8f8a; pointer-events: none; }
+.rich-editor-content img.ProseMirror-selectednode, .rich-editor-content .ss-video.ProseMirror-selectednode { outline: 2px solid #f2b705; }
+.rich-editor-content .selectedCell { background: #fdf1c7 !important; }
+.rich-editor-content table { table-layout: fixed; }
+.rich-editor-content td, .rich-editor-content th { position: relative; min-width: 3rem; }
