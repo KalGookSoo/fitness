@@ -1,5 +1,8 @@
+import { enhanceMapBlocks } from './naver-map-blocks'
+
 /**
  * 정적 컨텐츠 블록에 동작을 붙인다: 맨 위로 버튼, 유튜브 재생, 슬라이드, 이미지 크게 보기, 표 크게 보기.
+ * 지도 블록은 NEXT_PUBLIC_NAVER_MAPS_CLIENT_ID가 있으면 네이버 지도를 그린다.
  * seesaw-web-v2, review, fitness가 같은 사본을 쓴다. 반환한 함수를 부르면 붙인 것을 모두 되돌린다.
  */
 export function enhanceStaticContent(root: HTMLElement, options: { pageHref?: (categoryId: string) => string } = {}): () => void {
@@ -54,6 +57,8 @@ export function enhanceStaticContent(root: HTMLElement, options: { pageHref?: (c
     on(button, 'click', () => { button.textContent = table.classList.toggle('is-zoomed') ? '닫기' : '크게 보기' })
     cleanups.push(() => { button.remove(); table.classList.remove('is-zoomed') })
   })
+
+  cleanups.push(enhanceMapBlocks(root, process.env.NEXT_PUBLIC_NAVER_MAPS_CLIENT_ID))
 
   return () => { cleanups.reverse().forEach((cleanup) => cleanup()) }
 }
