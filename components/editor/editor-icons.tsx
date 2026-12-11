@@ -13,6 +13,7 @@ const paths: Record<string, string> = {
   codeBlock: 'M2 3h14v12H2zM6 7 4.5 9 6 11M10 7l1.5 2-1.5 2',
   table: 'M2 3h14v12H2zM2 7h14M2 11h14M7 3v12M11 3v12',
   image: 'M2 3h14v12H2zM2 12l4-4 3 3 2-2 5 5M11.5 6.5h.01',
+  video: 'M2 4h14v10H2zM7.5 6.5v5l4-2.5z',
   hr: 'M2 9h14M5 5h8M5 13h8',
   undo: 'M6 4 3 7l3 3M3 7h8a4 4 0 0 1 0 8H8',
   redo: 'm12 4 3 3-3 3M15 7H7a4 4 0 0 0 0 8h3',

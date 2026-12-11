@@ -11,6 +11,7 @@ import { Placeholder } from '@tiptap/extensions'
 import { useEffect, useRef, useState } from 'react'
 import { IMAGE_TYPES } from '../../lib/inline-images'
 import { EditorIcon } from './editor-icons'
+import { YoutubeVideo, youtubeId } from './youtube-video'
 import '../../app/ss-blocks.css'
 import '../../app/rich-editor.css'
 
@@ -57,6 +58,10 @@ export function RichTextEditor({ initialContent, label, disabled = false, onChan
   const [linkValue, setLinkValue] = useState('')
   const [linkError, setLinkError] = useState('')
   const [mod, setMod] = useState('Ctrl')
+  const videoRef = useRef<HTMLInputElement>(null)
+  const [videoOpen, setVideoOpen] = useState(false)
+  const [videoValue, setVideoValue] = useState('')
+  const [videoError, setVideoError] = useState('')
   const openLinkRef = useRef<() => void>(() => undefined)
   const addFilesRef = useRef<(files: File[]) => boolean>(() => false)
   const lastHtml = useRef<string | null>(null)
@@ -65,6 +70,7 @@ export function RichTextEditor({ initialContent, label, disabled = false, onChan
     extensions: [
       StarterKit.configure({ link: { openOnClick: false, autolink: true, linkOnPaste: true, defaultProtocol: 'https' } }),
       Image,
+      YoutubeVideo,
       TableKit.configure({ table: { resizable: false } }),
       TaskList,
       TaskItem.configure({ nested: true }),
@@ -130,10 +136,27 @@ export function RichTextEditor({ initialContent, label, disabled = false, onChan
     if (!editor) return
     setLinkValue(editor.getAttributes('link').href ?? '')
     setLinkError('')
+    setVideoOpen(false)
     setLinkOpen(true)
     setTimeout(() => linkRef.current?.focus(), 0)
   }
   useEffect(() => { openLinkRef.current = openLink; addFilesRef.current = addFiles })
+
+  function openVideo() {
+    setLinkOpen(false)
+    setVideoValue('')
+    setVideoError('')
+    setVideoOpen(true)
+    setTimeout(() => videoRef.current?.focus(), 0)
+  }
+  function applyVideo() {
+    if (!editor) return
+    const id = youtubeId(videoValue)
+    if (!id) { setVideoError('유튜브 영상 주소를 붙여 넣어 주세요. 예: https://youtu.be/...'); return }
+    // 사진 등이 선택돼 있어도 지우지 않고 그 뒤에 넣는다
+    editor.chain().focus().insertContentAt(editor.state.selection.to, { type: 'youtubeVideo', attrs: { id } }).run()
+    setVideoOpen(false)
+  }
 
   function applyLink() {
     if (!editor) return
@@ -180,6 +203,7 @@ export function RichTextEditor({ initialContent, label, disabled = false, onChan
       <Tool icon="codeBlock" label="코드 블록" active={state?.codeBlock} disabled={off} onClick={run((c) => c.toggleCodeBlock())} />
       <Tool icon="table" label="표 넣기" disabled={off || state?.inTable} onClick={run((c) => c.insertTable({ rows: 3, cols: 3, withHeaderRow: true }))} />
       <Tool icon="image" label="이미지 넣기" disabled={off} onClick={() => fileRef.current?.click()} />
+      <Tool icon="video" label="동영상 넣기(유튜브)" active={videoOpen} disabled={off} onClick={openVideo} />
       <Tool icon="hr" label="가로줄" disabled={off} onClick={run((c) => c.setHorizontalRule())} />
       <span className="rich-editor-spacer" />
       <Tool icon="undo" label="되돌리기" shortcut={`${mod}+Z`} disabled={off || !state?.canUndo} onClick={run((c) => c.undo())} />
@@ -209,6 +233,15 @@ export function RichTextEditor({ initialContent, label, disabled = false, onChan
       {state?.link && <button type="button" onClick={() => { editor?.chain().focus().extendMarkRange('link').unsetLink().run(); setLinkOpen(false) }}>링크 해제</button>}
       <button type="button" onClick={() => { setLinkOpen(false); editor?.commands.focus() }}>닫기</button>
       {linkError && <p className="rich-editor-link-error" role="alert">{linkError}</p>}
+    </div>}
+    {videoOpen && <div className="rich-editor-link" role="group" aria-label="동영상 넣기">
+      <input ref={videoRef} type="url" inputMode="url" aria-label="유튜브 주소" placeholder="유튜브 주소 (https://youtu.be/...)" value={videoValue} onChange={(event) => setVideoValue(event.target.value)} onKeyDown={(event) => {
+        if (event.key === 'Enter') { event.preventDefault(); applyVideo() }
+        if (event.key === 'Escape') { event.preventDefault(); setVideoOpen(false); editor?.commands.focus() }
+      }} />
+      <button type="button" className="is-primary" onClick={applyVideo}>넣기</button>
+      <button type="button" onClick={() => { setVideoOpen(false); editor?.commands.focus() }}>닫기</button>
+      {videoError ? <p className="rich-editor-link-error" role="alert">{videoError}</p> : <p className="rich-editor-link-hint">유튜브에 올린 영상 주소를 넣으면 글에서 바로 재생돼요.</p>}
     </div>}
     <EditorContent editor={editor} />
   </div>
