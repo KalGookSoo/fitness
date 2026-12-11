@@ -23,7 +23,7 @@ async function Me() {
     <div className="w-full max-w-xl">
       <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#9a7300]">My page</p>
       <h1 className="mt-3 text-3xl font-black tracking-tight">내 정보</h1>
-      <p className="mt-2 text-sm text-black/60">네이버 로그인으로 받은 정보로 만든 {site.name} 계정이에요.</p>
+      <p className="mt-2 text-sm text-black/60">네이버 로그인으로 받은 이메일로 만든 {site.name} 계정이에요.</p>
       <dl className="mt-8 rounded-3xl border border-black/10 bg-white px-6 sm:px-8">
         <Row label="아이디" value={user.username} />
         <Row label="이메일" value={user.email ?? '-'} />

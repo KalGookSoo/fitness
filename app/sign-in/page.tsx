@@ -25,10 +25,7 @@ async function SignIn({ searchParams }: PageProps) {
       <div className="mt-8"><NaverLoginButton next={next} /></div>
       <section className="mt-8 rounded-2xl bg-[#ededeb] p-5 text-sm leading-6 text-black/70">
         <h2 className="font-bold text-black">네이버에서 받는 정보</h2>
-        <ul className="mt-2 list-disc pl-5">
-          <li><strong>이메일 주소</strong>: 회원을 구분하고 계정을 만드는 데 써요.</li>
-          <li><strong>이름</strong>: 회원 정보에 저장해요.</li>
-        </ul>
+        <p className="mt-2"><strong>이메일 주소</strong>만 받아요. 회원을 구분하고 계정을 만드는 데만 써요.</p>
         <p className="mt-3 text-xs text-black/50">비밀번호는 받지 않아요. 자세한 내용은 <Link href="/privacy" className="underline">개인정보 처리방침</Link>을 확인해 주세요.</p>
       </section>
     </div>
