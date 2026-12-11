@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
 /*
- * 프리웨이트 연구소: 모노톤(차콜 바탕·회색 단계) + 브랜드 노랑은 칩·주요 버튼에만 조금.
- * 글꼴은 Noto Sans KR 한 종류, 크기 차이는 작게 두고 굵기와 색으로 강약을 준다.
+ * 프리웨이트 연구소 촉감형(뉴스큐어모피즘) 테마. 규칙은 docs/design-system.md.
+ * - 크기·여백·너비는 rem. 모바일 루트 16px 기준으로 짝수 px가 되게 잡는다(선 1px만 예외).
+ * - 태블릿(768px)부터 루트 글자를 한 단계 줄여(16px → 14px) 화면 전체를 한 단계 작게 쓴다.
+ * - 포인트 색은 구리 주황 하나, 표면은 바탕·올라온 면·파인 면·눌린 면 네 가지.
  */
 :root {
-  --background: #121212;
-  --foreground: #ededeb;
-  --accent: #f2b705;
+  --background: #1a1a1a;
+  --foreground: #e8e6e3;
+  --accent: #c8643c;
+
+  --t-hi: rgb(255 255 255 / .05);
+  --t-lo: rgb(0 0 0 / .55);
+  --gradient-accent: linear-gradient(180deg, #d2724a, #b8582f);
+  --gradient-accent-hover: linear-gradient(180deg, #da7c54, #c2613a);
 }
+
+html { font-size: 100%; }
+@media (min-width: 48rem) { html { font-size: 87.5%; } }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-ink: #121212;
-  --color-card: #1c1c1e;
-  --color-card-hover: #232326;
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-paper: #ededeb;
-  --color-muted: #9b9b97;
-  --color-faint: #6e6e6a;
-  --color-accent: #f2b705;
+  --color-ink: #1a1a1a;
+  --color-card: #202020;
+  --color-card-hover: #242424;
+  --color-inset: #151515;
+  --color-pressed: #121212;
+  --color-line: rgb(255 255 255 / 0.06);
+  --color-paper: #e8e6e3;
+  --color-muted: #a3a09b;
+  --color-faint: #6e6b67;
+  --color-accent: #c8643c;
+  --color-accent-hover: #d2724a;
+  --color-accent-pressed: #a8522f;
+  --color-accent-text: #e08a62;
+  --color-on-accent: #fff6f0;
+  --color-success: #5a9e6f;
+  --color-danger: #c8503c;
+  --color-warning: #c8963c;
+
+  --shadow-e1: 0 -0.125rem 0.25rem var(--t-hi), 0 0.125rem 0.25rem var(--t-lo), inset 0 1px 0 rgb(255 255 255 / .04);
+  --shadow-e2: 0 -0.125rem 0.375rem var(--t-hi), 0 0.25rem 0.5rem var(--t-lo), inset 0 1px 0 rgb(255 255 255 / .05);
+  --shadow-e3: 0 -0.25rem 0.5rem var(--t-hi), 0 0.375rem 0.75rem var(--t-lo), inset 0 1px 0 rgb(255 255 255 / .05);
+  --shadow-e4: 0 -0.25rem 0.625rem var(--t-hi), 0 0.5rem 1rem var(--t-lo), inset 0 1px 0 rgb(255 255 255 / .06);
+  --shadow-e5: 0 -0.375rem 0.75rem var(--t-hi), 0 0.625rem 2rem rgb(0 0 0 / .65), inset 0 1px 0 rgb(255 255 255 / .06);
+  --shadow-inset: inset 0 0.125rem 0.25rem rgb(0 0 0 / .6), inset 0 -1px 0 rgb(255 255 255 / .04);
+  --shadow-pressed: inset 0 0.25rem 0.5rem rgb(0 0 0 / .65), inset 0 -1px 0 rgb(255 255 255 / .03);
+
   --font-sans: var(--font-noto), -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 
@@ -28,38 +56,68 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 1rem;
+  line-height: 1.5;
   letter-spacing: -0.01em;
   word-break: keep-all;
 }
 
-::selection { background: rgb(242 183 5 / .35); }
+::selection { background: rgb(200 100 60 / .4); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 @layer components {
-  .card { border-radius: 1rem; background: var(--color-card); }
-  .chip { display: inline-flex; align-items: center; gap: .25rem; border-radius: 999px; border: 1px solid rgb(242 183 5 / .35); background: rgb(242 183 5 / .1); padding: .125rem .5rem; color: var(--accent); font-size: .6875rem; font-weight: 600; line-height: 1.4; }
-  .chip-muted { display: inline-flex; align-items: center; border-radius: 999px; background: rgb(255 255 255 / .06); padding: .125rem .5rem; color: var(--color-muted); font-size: .6875rem; font-weight: 500; line-height: 1.4; }
-  .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: .375rem; border-radius: .875rem; background: var(--accent); padding: .75rem 1.25rem; color: #121212; font-size: .875rem; font-weight: 700; transition: filter .15s; }
-  .btn-primary:hover { filter: brightness(1.08); }
-  .btn-primary:disabled { opacity: .6; }
-  .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: .375rem; border-radius: .875rem; background: rgb(255 255 255 / .06); padding: .75rem 1.25rem; color: var(--foreground); font-size: .875rem; font-weight: 600; transition: background .15s; }
-  .btn-secondary:hover { background: rgb(255 255 255 / .1); }
-  .field { width: 100%; border-radius: .875rem; border: 1px solid rgb(255 255 255 / .08); background: var(--color-card); padding: .75rem 1rem; color: var(--foreground); outline: none; }
+  /* 화면 폭: 모바일 여백 1rem, 태블릿부터 2rem, PC 최대 80rem */
+  .page { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1rem; }
+  .page-narrow { width: 100%; max-width: 46rem; margin-inline: auto; padding-inline: 1rem; }
+  @media (min-width: 48rem) { .page, .page-narrow { padding-inline: 2rem; } }
+
+  /* 표면 */
+  .card { border-radius: 1rem; background: var(--color-card); box-shadow: var(--shadow-e2); }
+  .inset { border-radius: 0.5rem; background: var(--color-inset); box-shadow: var(--shadow-inset); }
+  .list { overflow: hidden; border-radius: 1rem; background: var(--color-card); box-shadow: var(--shadow-e2); }
+  .list > * + * { border-top: 1px solid var(--color-line); }
+  .row { display: flex; align-items: center; gap: 0.75rem; min-height: 3.5rem; padding: 0.75rem 1rem; transition: background .15s, box-shadow .15s; }
+  a.row:hover { background: var(--color-card-hover); }
+  a.row:active { background: var(--color-pressed); box-shadow: var(--shadow-pressed); }
+  .eyebrow { font-size: 0.75rem; line-height: 1.125rem; font-weight: 600; letter-spacing: .04em; color: var(--color-faint); }
+
+  /* 배지 */
+  .chip { display: inline-flex; align-items: center; gap: 0.25rem; min-height: 1.25rem; padding: 0 0.5rem; border-radius: 9999px; background: rgb(200 100 60 / .18); color: var(--color-accent-text); font-size: 0.75rem; font-weight: 600; line-height: 1.25rem; white-space: nowrap; }
+  .chip-muted { display: inline-flex; align-items: center; min-height: 1.25rem; padding: 0 0.5rem; border-radius: 9999px; background: var(--color-inset); box-shadow: var(--shadow-inset); color: var(--color-muted); font-size: 0.75rem; font-weight: 600; line-height: 1.25rem; white-space: nowrap; }
+
+  /* 버튼: 높이 2.75rem(기본)·2.25rem(작게). 누르면 안으로 들어간다 */
+  .btn-primary, .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1.25rem; border: 0; border-radius: 9999px; font-size: 0.875rem; font-weight: 600; white-space: nowrap; cursor: pointer; transition: box-shadow .15s, background .15s, transform .15s; }
+  .btn-primary { background: var(--gradient-accent); color: var(--color-on-accent); box-shadow: 0 -0.125rem 0.25rem var(--t-hi), 0 0.25rem 0.625rem rgb(0 0 0 / .55), inset 0 1px 0 rgb(255 255 255 / .2); }
+  .btn-primary:hover { background: var(--gradient-accent-hover); }
+  .btn-primary:active { background: var(--color-accent-pressed); box-shadow: inset 0 0.25rem 0.5rem rgb(0 0 0 / .4); transform: translateY(0.125rem); }
+  .btn-secondary { background: var(--color-card); color: var(--foreground); box-shadow: var(--shadow-e2); }
+  .btn-secondary:hover { background: var(--color-card-hover); }
+  .btn-secondary:active { background: var(--color-pressed); box-shadow: var(--shadow-pressed); transform: translateY(0.125rem); }
+  .btn-primary:disabled, .btn-secondary:disabled { opacity: .4; box-shadow: none; cursor: not-allowed; transform: none; }
+  .btn-sm { min-height: 2.25rem; padding: 0 1rem; font-size: 0.75rem; }
+  .icon-btn { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 9999px; background: var(--color-card); box-shadow: var(--shadow-e1); color: var(--color-muted); transition: background .15s, box-shadow .15s, color .15s; cursor: pointer; }
+  .icon-btn:hover { color: var(--foreground); }
+  .icon-btn:active, details[open] > .icon-btn { background: var(--color-pressed); box-shadow: var(--shadow-pressed); color: var(--foreground); }
+
+  /* 입력: 파인 표면 */
+  .field { width: 100%; min-height: 2.75rem; padding: 0.625rem 1rem; border: 1px solid transparent; border-radius: 0.5rem; background: var(--color-inset); box-shadow: var(--shadow-inset); color: var(--foreground); font: inherit; outline: none; }
   .field::placeholder { color: var(--color-faint); }
-  .field:focus { border-color: rgb(242 183 5 / .6); }
-  .alert-error { border-radius: .875rem; background: rgb(239 68 68 / .1); padding: .75rem 1rem; color: #fca5a5; font-size: .875rem; }
+  .field:focus { border-color: var(--accent); }
+
+  .alert-error { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border: 1px solid rgb(200 80 60 / .35); border-radius: 0.5rem; background: rgb(200 80 60 / .1); color: #e2806c; font-size: 0.875rem; }
 }
 
 /* 게시글·정적 컨텐츠 본문 */
-.static-content { font-size: 1rem; line-height: 1.8; }
-.static-content > * + * { margin-top: .875rem; }
-.static-content h2 { font-size: 1.25rem; font-weight: 700; }
-.static-content h3 { font-size: 1.0625rem; font-weight: 700; }
+.static-content { font-size: 1rem; line-height: 1.75; }
+.static-content > * + * { margin-top: 0.75rem; }
+.static-content h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.6; }
+.static-content h3 { font-size: 1.125rem; font-weight: 700; line-height: 1.6; }
 .static-content ul { list-style: disc; padding-left: 1.5rem; }
 .static-content ol { list-style: decimal; padding-left: 1.5rem; }
-.static-content a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
-.static-content img, .static-content video { max-width: 100%; height: auto; border-radius: .75rem; }
-.static-content blockquote { padding-left: 1rem; border-left: 2px solid rgb(255 255 255 / .2); color: var(--color-muted); }
-.static-content hr { border-color: rgb(255 255 255 / .1); }
+.static-content a { color: var(--color-accent-text); text-decoration: underline; text-underline-offset: .2em; }
+.static-content img, .static-content video { max-width: 100%; height: auto; border-radius: 0.5rem; }
+.static-content blockquote { padding-left: 1rem; border-left: 2px solid var(--accent); color: var(--color-muted); }
+.static-content hr { border-color: var(--color-line); }
 .static-content table { width: 100%; border-collapse: collapse; }
 .static-content th, .static-content td { border: 1px solid rgb(255 255 255 / .1); padding: 0.5rem; }
+.static-content code { padding: 0.125rem 0.375rem; border-radius: 0.25rem; background: var(--color-inset); font-size: .875em; }

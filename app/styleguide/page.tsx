@@ -10,9 +10,9 @@ const colors = [
 ] as const
 const surfaces = [['Base', 't-surface-base', '위 -2 / 아래 2, 흐림 4'], ['Raised', 't-surface-raised', '위 -2 / 아래 4, 흐림 8'], ['Inset', 't-surface-inset', '안쪽 2, 흐림 4'], ['Pressed', 't-surface-pressed', '안쪽 4, 흐림 8']] as const
 const elevations = [['1 살짝 뜸', 'y 2 · 흐림 4', '--t-elev-1'], ['2 카드', 'y 4 · 흐림 8', '--t-elev-2'], ['3 메뉴·팝업', 'y 6 · 흐림 12', '--t-elev-3'], ['4 토스트', 'y 8 · 흐림 16', '--t-elev-4'], ['5 모달', 'y 10 · 흐림 32', '--t-elev-5']] as const
-const radii = [['Small', '4px', '--t-r-sm'], ['Medium', '8px', '--t-r-md'], ['Large', '16px', '--t-r-lg'], ['Full', '9999px', '--t-r-full']] as const
+const radii = [['Small', '0.25rem', '--t-r-sm'], ['Medium', '0.5rem', '--t-r-md'], ['Large', '1rem', '--t-r-lg'], ['Full', '9999px', '--t-r-full']] as const
 const spacing = [2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64]
-const type = [['제목 1', '24 / 32 · 700'], ['제목 2', '18 / 26 · 600'], ['본문', '14 / 22 · 400'], ['본문 강조', '14 / 22 · 600'], ['보조', '12 / 18 · 400']] as const
+const type = [['제목 1', '1.5rem · 700'], ['제목 2', '1.125rem · 600'], ['본문', '1rem · 400'], ['본문 강조', '1rem · 600'], ['보조', '0.75rem · 400']] as const
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -31,20 +31,20 @@ function Icon({ d }: { d: string }) {
 export default function StyleguidePage() {
   return (
     <main className="tactile flex-1">
-      <div className="mx-auto max-w-[1120px] space-y-8 px-4 py-8 md:px-8 xl:py-12">
+      <div className="mx-auto max-w-[70rem] space-y-8 px-4 py-8 md:px-8 xl:py-12">
         <header>
           <p className="t-label uppercase">Free Weight Labs · Tactile System</p>
           <h1 className="t-h1 mt-2">스타일가이드</h1>
-          <p className="mt-2 text-[var(--t-text-2)]">너비·여백·크기는 짝수 px만 씁니다(선 1px만 예외). 모바일 → 태블릿(768) → PC(1280) 3단계, 320px부터 지원.</p>
+          <p className="mt-2 text-[var(--t-text-2)]">크기·여백·너비는 rem으로 쓰고, 모바일 루트 16px에서 짝수 px가 되게 잡습니다(선 1px만 예외). 모바일 → 태블릿(768px, 루트 14px) → PC(1280px) 3단계, 320px부터 지원.</p>
         </header>
 
         <Section title="색">
           <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7">
             {colors.map(([name, hex]) => (
               <li key={hex} className="t-card p-2">
-                <span className="block h-12 rounded-[8px]" style={{ background: hex, boxShadow: 'inset 0 1px 0 rgb(255 255 255 / .06)' }} />
-                <span className="mt-2 block text-[12px] leading-[18px] text-[var(--t-text-2)]">{name}</span>
-                <span className="block font-mono text-[12px] leading-[18px]">{hex}</span>
+                <span className="block h-12 rounded-[0.5rem]" style={{ background: hex, boxShadow: 'inset 0 1px 0 rgb(255 255 255 / .06)' }} />
+                <span className="mt-2 block text-[0.75rem] leading-[1.125rem] text-[var(--t-text-2)]">{name}</span>
+                <span className="block font-mono text-[0.75rem] leading-[1.125rem]">{hex}</span>
               </li>
             ))}
           </ul>
@@ -54,15 +54,15 @@ export default function StyleguidePage() {
           <Section title="표면 4단계">
             <ul className="grid grid-cols-2 gap-4">
               {surfaces.map(([name, cls, note]) => (
-                <li key={name}><div className={`${cls} h-20 rounded-[16px]`} /><p className="mt-2 font-semibold">{name}</p><p className="text-[12px] leading-[18px] text-[var(--t-text-3)]">{note}</p></li>
+                <li key={name}><div className={`${cls} h-20 rounded-[1rem]`} /><p className="mt-2 font-semibold">{name}</p><p className="text-[0.75rem] leading-[1.125rem] text-[var(--t-text-3)]">{note}</p></li>
               ))}
             </ul>
           </Section>
           <Section title="엘리베이션 5단계">
             <ul className="space-y-3">
               {elevations.map(([name, note, token]) => (
-                <li key={name} className="flex h-10 items-center justify-between rounded-[8px] bg-[var(--t-raised)] px-4" style={{ boxShadow: `var(${token})` }}>
-                  <span className="text-[12px] font-semibold">Level {name}</span><span className="text-[12px] text-[var(--t-text-3)]">{note}</span>
+                <li key={name} className="flex h-10 items-center justify-between rounded-[0.5rem] bg-[var(--t-raised)] px-4" style={{ boxShadow: `var(${token})` }}>
+                  <span className="text-[0.75rem] font-semibold">Level {name}</span><span className="text-[0.75rem] text-[var(--t-text-3)]">{note}</span>
                 </li>
               ))}
             </ul>
@@ -73,14 +73,14 @@ export default function StyleguidePage() {
           <Section title="곡률">
             <ul className="flex flex-wrap gap-4">
               {radii.map(([name, value, token]) => (
-                <li key={name} className="text-center"><div className="t-surface-raised size-16" style={{ borderRadius: `var(${token})` }} /><p className="mt-2 text-[12px] leading-[18px]">{name}</p><p className="text-[12px] leading-[18px] text-[var(--t-text-3)]">{value}</p></li>
+                <li key={name} className="text-center"><div className="t-surface-raised size-16" style={{ borderRadius: `var(${token})` }} /><p className="mt-2 text-[0.75rem] leading-[1.125rem]">{name}</p><p className="text-[0.75rem] leading-[1.125rem] text-[var(--t-text-3)]">{value}</p></li>
               ))}
             </ul>
           </Section>
-          <Section title="간격 (짝수 px)">
+          <Section title="간격 (rem, 모바일 기준 px)">
             <ul className="space-y-2">
               {spacing.map((size) => (
-                <li key={size} className="flex items-center gap-3"><span className="w-8 text-right font-mono text-[12px] text-[var(--t-text-3)]">{size}</span><span className="h-2 rounded-full bg-[var(--t-accent)]" style={{ width: size * 2 }} /></li>
+                <li key={size} className="flex items-center gap-3"><span className="w-8 text-right font-mono text-[0.75rem] text-[var(--t-text-3)]">{size}</span><span className="h-2 rounded-full bg-[var(--t-accent)]" style={{ width: size * 2 }} /></li>
               ))}
             </ul>
           </Section>
@@ -89,18 +89,18 @@ export default function StyleguidePage() {
         <div className="grid gap-8 md:grid-cols-2">
           <Section title="글자 (Noto Sans KR 한 종류)">
             <ul className="space-y-3">
-              <li className="flex items-baseline justify-between gap-4"><span className="t-h1">오늘의 운동 기록</span><span className="shrink-0 text-[12px] text-[var(--t-text-3)]">{type[0][1]}</span></li>
-              <li className="flex items-baseline justify-between gap-4"><span className="t-h2">최근 글</span><span className="shrink-0 text-[12px] text-[var(--t-text-3)]">{type[1][1]}</span></li>
-              <li className="flex items-baseline justify-between gap-4"><span>스쿼트 5x5 3주차 기록</span><span className="shrink-0 text-[12px] text-[var(--t-text-3)]">{type[2][1]}</span></li>
-              <li className="flex items-baseline justify-between gap-4"><span className="font-semibold">운영진 답변</span><span className="shrink-0 text-[12px] text-[var(--t-text-3)]">{type[3][1]}</span></li>
-              <li className="flex items-baseline justify-between gap-4"><span className="text-[12px] leading-[18px] text-[var(--t-text-2)]">12월 11일 · fr***</span><span className="shrink-0 text-[12px] text-[var(--t-text-3)]">{type[4][1]}</span></li>
+              <li className="flex items-baseline justify-between gap-4"><span className="t-h1">오늘의 운동 기록</span><span className="shrink-0 text-[0.75rem] text-[var(--t-text-3)]">{type[0][1]}</span></li>
+              <li className="flex items-baseline justify-between gap-4"><span className="t-h2">최근 글</span><span className="shrink-0 text-[0.75rem] text-[var(--t-text-3)]">{type[1][1]}</span></li>
+              <li className="flex items-baseline justify-between gap-4"><span>스쿼트 5x5 3주차 기록</span><span className="shrink-0 text-[0.75rem] text-[var(--t-text-3)]">{type[2][1]}</span></li>
+              <li className="flex items-baseline justify-between gap-4"><span className="font-semibold">운영진 답변</span><span className="shrink-0 text-[0.75rem] text-[var(--t-text-3)]">{type[3][1]}</span></li>
+              <li className="flex items-baseline justify-between gap-4"><span className="text-[0.75rem] leading-[1.125rem] text-[var(--t-text-2)]">12월 11일 · fr***</span><span className="shrink-0 text-[0.75rem] text-[var(--t-text-3)]">{type[4][1]}</span></li>
             </ul>
           </Section>
           <Section title="화면 단계">
             <ul className="t-list">
-              <li className="t-row justify-between"><span>모바일</span><span className="text-[12px] text-[var(--t-text-3)]">320 ~ 767 · 좌우 여백 16</span></li>
-              <li className="t-row justify-between"><span>태블릿</span><span className="text-[12px] text-[var(--t-text-3)]">768 ~ 1279 · 좌우 여백 32</span></li>
-              <li className="t-row justify-between"><span>PC</span><span className="text-[12px] text-[var(--t-text-3)]">1280 ~ · 본문 최대 1120</span></li>
+              <li className="t-row justify-between"><span>모바일</span><span className="text-[0.75rem] text-[var(--t-text-3)]">320px ~ · 루트 16px · 여백 1rem</span></li>
+              <li className="t-row justify-between"><span>태블릿</span><span className="text-[0.75rem] text-[var(--t-text-3)]">768px ~ · 루트 14px · 여백 2rem</span></li>
+              <li className="t-row justify-between"><span>PC</span><span className="text-[0.75rem] text-[var(--t-text-3)]">1280px ~ · 최대 80rem</span></li>
             </ul>
           </Section>
         </div>
@@ -121,7 +121,7 @@ export default function StyleguidePage() {
             <div className="space-y-3">
               <input className="t-field" placeholder="제목 (30자까지)" />
               <input className="t-field" defaultValue="포커스된 입력" autoFocus />
-              <div><input className="t-field is-error" defaultValue="잘못된 값" /><p className="mt-2 text-[12px] leading-[18px] text-[#e2806c]">제목을 입력해 주세요.</p></div>
+              <div><input className="t-field is-error" defaultValue="잘못된 값" /><p className="mt-2 text-[0.75rem] leading-[1.125rem] text-[#e2806c]">제목을 입력해 주세요.</p></div>
             </div>
           </Section>
           <Section title="선택">
@@ -164,7 +164,7 @@ export default function StyleguidePage() {
             </div>
             <ul className="t-list mt-4">
               {['스쿼트 5x5 3주차 기록', '벤치프레스 정체기 질문', '홈짐 랙 추천해 주세요'].map((title, index) => (
-                <li key={title} className="t-row"><span className="min-w-0 flex-1"><span className="block truncate">{title}</span><span className="block text-[12px] leading-[18px] text-[var(--t-text-3)]">운동 기록 · 12. {11 + index}.</span></span><Icon d="m8 5 5 5-5 5" /></li>
+                <li key={title} className="t-row"><span className="min-w-0 flex-1"><span className="block truncate">{title}</span><span className="block text-[0.75rem] leading-[1.125rem] text-[var(--t-text-3)]">운동 기록 · 12. {11 + index}.</span></span><Icon d="m8 5 5 5-5 5" /></li>
               ))}
             </ul>
           </Section>
@@ -172,8 +172,8 @@ export default function StyleguidePage() {
             <div className="space-y-3">
               <div className="t-alert"><Icon d="M10 3 2 17h16L10 3ZM10 8v4M10 14.5v.01" />서버 점검이 예정돼 있어요.</div>
               <div className="t-toast"><span>글을 올렸어요.</span><button className="text-[var(--t-text-3)]" aria-label="닫기"><Icon d="m5 5 10 10M15 5 5 15" /></button></div>
-              <div><div className="flex justify-between text-[12px] leading-[18px] text-[var(--t-text-2)]"><span>사진 올리는 중</span><span>64%</span></div><div className="t-progress mt-2"><span style={{ width: '64%' }} /></div></div>
-              <div className="t-surface-inset rounded-[16px] px-4 py-8 text-center"><p className="font-semibold">아직 글이 없어요</p><p className="mt-1 text-[12px] leading-[18px] text-[var(--t-text-3)]">첫 글을 남겨 보세요.</p><button className="t-btn t-btn-sm mt-4">글쓰기</button></div>
+              <div><div className="flex justify-between text-[0.75rem] leading-[1.125rem] text-[var(--t-text-2)]"><span>사진 올리는 중</span><span>64%</span></div><div className="t-progress mt-2"><span style={{ width: '64%' }} /></div></div>
+              <div className="t-surface-inset rounded-[1rem] px-4 py-8 text-center"><p className="font-semibold">아직 글이 없어요</p><p className="mt-1 text-[0.75rem] leading-[1.125rem] text-[var(--t-text-3)]">첫 글을 남겨 보세요.</p><button className="t-btn t-btn-sm mt-4">글쓰기</button></div>
             </div>
           </Section>
         </div>
