@@ -63,7 +63,7 @@ body {
 }
 
 ::selection { background: rgb(200 100 60 / .4); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@layer base { :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } }
 
 @layer components {
   /* 화면 폭: 모바일 여백 1rem, 태블릿부터 2rem, PC 최대 80rem */
