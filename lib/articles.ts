@@ -48,16 +48,3 @@ export async function fetchCanCreate(categoryId: string): Promise<boolean> {
     return response.ok && Boolean(((await response.json()) as { canCreate?: boolean }).canCreate)
   } catch { return false }
 }
-
-const escapeHtml = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-
-/**
- * 글쓰기 입력(일반 글)을 본문 HTML로 만든다. 빈 줄로 문단을 나누고, 첨부한 사진은 본문 끝에 순서대로 넣는다.
- * 사진은 src="blob:…" 자리를 두면 seesaw-api가 inlineImages 순서대로 실제 첨부 주소로 바꾼다.
- */
-export function toArticleHtml(text: string, imageCount: number): string {
-  const paragraphs = text.replace(/\r\n/g, '\n').split(/\n{2,}/).map((block) => block.trim()).filter(Boolean)
-    .map((block) => `<p>${escapeHtml(block).replace(/\n/g, '<br>')}</p>`)
-  const images = Array.from({ length: imageCount }, (_, index) => `<p><img src="blob:fitness-image-${index + 1}" alt="첨부 사진 ${index + 1}"></p>`)
-  return [...paragraphs, ...images].join('')
-}

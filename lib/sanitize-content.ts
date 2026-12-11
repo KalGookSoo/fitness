@@ -8,7 +8,7 @@ export function sanitizeContent(html: string): string {
   return sanitizeHtml(html, {
     allowedTags: ['p', 'div', 'span', 'br', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote', 'pre', 'code', 'hr', 'ul', 'ol', 'li', 'strong', 'b', 'em', 'i', 'u', 's', 'mark', 'sub', 'sup', 'a', 'img', 'figure', 'figcaption', 'table', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td', 'video', 'source'],
     allowedAttributes: {
-      '*': DATA_ATTRIBUTES,
+      '*': [...DATA_ATTRIBUTES, 'style'],
       a: ['href', 'title', 'target', 'rel'],
       img: ['src', 'alt', 'title', 'width', 'height'],
       video: ['src', 'controls', 'poster', 'width', 'height'],
@@ -18,6 +18,8 @@ export function sanitizeContent(html: string): string {
       td: ['colspan', 'rowspan']
     },
     allowedClasses: { '*': ['ss-*'] },
+    // 편집기 정렬(왼쪽·가운데·오른쪽)만 남긴다. 서버 ArticleHtmlSanitizer도 text-align을 허용한다.
+    allowedStyles: { '*': { 'text-align': [/^(?:left|right|center|justify)$/] } },
     allowedSchemes: ['http', 'https', 'mailto', 'tel', 'sms'],
     allowedSchemesByTag: { img: ['http', 'https'], video: ['http', 'https'], source: ['http', 'https'] },
     allowProtocolRelative: false,

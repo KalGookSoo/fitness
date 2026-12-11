@@ -6,6 +6,8 @@ import { fetchArticleDetail } from '../../../lib/articles'
 import { findCategory } from '../../../lib/categories'
 import { formatEventDate } from '../../../lib/format'
 import { sanitizeContent } from '../../../lib/sanitize-content'
+import { StaticContentEnhancer } from '../../../lib/static-content-enhancer'
+import '../../ss-blocks.css'
 
 type PageProps = { params: Promise<{ articleId: string }> }
 
@@ -34,7 +36,9 @@ async function Article({ params }: PageProps) {
       {category ? <Link href={listHref} className="text-xs font-bold uppercase tracking-[0.2em] text-[#9a7300] hover:underline">{category.name}</Link> : null}
       <h1 className="mt-2 text-3xl font-black leading-tight tracking-tight sm:text-4xl">{article.title || '제목 없음'}</h1>
       <p className="mt-3 border-b border-black/10 pb-6 text-sm text-black/50">{[article.maskedAuthor, formatEventDate(article.createdDate)].filter(Boolean).join(' · ')}</p>
-      <div className="static-content py-8" dangerouslySetInnerHTML={{ __html: sanitizeContent(article.content ?? '') }} />
+      <StaticContentEnhancer className="py-8">
+        <div className="static-content ss-content" dangerouslySetInnerHTML={{ __html: sanitizeContent(article.content ?? '') }} />
+      </StaticContentEnhancer>
       <nav aria-label="글 이동" className="flex items-center justify-between gap-2 border-t border-black/10 pt-6 text-sm font-bold">
         {previousArticleId ? <Link href={`/articles/${previousArticleId}`} className="rounded-full border border-black/15 px-4 py-2 hover:bg-black/5">← 이전 글</Link> : <span />}
         <Link href={listHref} className="rounded-full bg-[#171717] px-5 py-2 text-white hover:bg-black">목록</Link>
