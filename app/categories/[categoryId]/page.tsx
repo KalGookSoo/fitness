@@ -15,7 +15,7 @@ type PageProps = { params: Promise<{ categoryId: string }>; searchParams: Promis
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const category = await findCategory((await params).categoryId).catch(() => null)
   if (!category) return { title: '페이지를 찾을 수 없습니다', robots: { index: false } }
-  return { title: category.name, description: category.description ?? undefined }
+  return { title: category.name, description: category.description ?? undefined, alternates: { canonical: `/categories/${category.id}` } }
 }
 
 async function CategoryContent({ params, searchParams }: PageProps) {

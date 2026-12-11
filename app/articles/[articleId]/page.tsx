@@ -15,7 +15,7 @@ type PageProps = { params: Promise<{ articleId: string }> }
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const result = await fetchArticleDetail((await params).articleId).catch(() => null)
   if (!result?.ok) return { title: '글을 볼 수 없습니다', robots: { index: false } }
-  return { title: result.detail.article.title ?? '글', description: result.detail.article.plainContent?.slice(0, 120) ?? undefined }
+  return { title: result.detail.article.title ?? '글', description: result.detail.article.plainContent?.slice(0, 120) ?? undefined, alternates: { canonical: `/articles/${encodeURIComponent(result.detail.article.id)}` } }
 }
 
 async function Article({ params }: PageProps) {
