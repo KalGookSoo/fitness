@@ -24,3 +24,17 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* 정적 컨텐츠 카테고리 본문(게시글 HTML) */
+.static-content { line-height: 1.8; }
+.static-content > * + * { margin-top: 1rem; }
+.static-content h2 { font-size: 1.5rem; font-weight: 800; }
+.static-content h3 { font-size: 1.25rem; font-weight: 700; }
+.static-content ul { list-style: disc; padding-left: 1.5rem; }
+.static-content ol { list-style: decimal; padding-left: 1.5rem; }
+.static-content a { color: #b88a00; text-decoration: underline; }
+.static-content img, .static-content video { max-width: 100%; height: auto; border-radius: 0.5rem; }
+.static-content blockquote { padding-left: 1rem; border-left: 3px solid #f2b705; opacity: 0.8; }
+.static-content hr { border-color: color-mix(in srgb, var(--foreground) 18%, transparent); }
+.static-content table { width: 100%; border-collapse: collapse; }
+.static-content th, .static-content td { border: 1px solid color-mix(in srgb, var(--foreground) 18%, transparent); padding: 0.5rem; }
