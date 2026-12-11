@@ -49,7 +49,7 @@ async function Article({ params }: PageProps) {
       <StaticContentEnhancer className="py-6">
         <div className="static-content ss-content" dangerouslySetInnerHTML={{ __html: sanitizeContent(article.content ?? '') }} />
       </StaticContentEnhancer>
-      <ReplySection article={article} qna={qna} signedIn={Boolean(user)} />
+      <ReplySection article={article} qna={qna} user={user} />
       <nav aria-label="글 이동" className="grid grid-cols-3 gap-2 border-t border-line pt-6">
         {previousArticleId ? <Link href={`/articles/${previousArticleId}`} className="btn-secondary btn-sm">이전 글</Link> : <span />}
         <Link href={listHref} className="btn-secondary btn-sm">목록</Link>

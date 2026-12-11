@@ -1,9 +1,11 @@
 import Link from 'next/link'
-import { createReply } from '../app/articles/[articleId]/actions'
+import { createReply, deleteReply, updateReply } from '../app/articles/[articleId]/actions'
 import type { ArticleItem } from '../lib/articles'
 import { formatEventDate } from '../lib/format'
-import { isOperatorAnswer, repliesOf } from '../lib/replies'
+import type { CurrentUser } from '../lib/auth'
+import { isOperatorAnswer, repliesOf, replyPermissions } from '../lib/replies'
 import { ReplyForm } from './reply-form'
+import { ReplyItem } from './reply-item'
 
 /**
  * 글 아래 댓글. 문의 글은 운영진 댓글을 '운영진 답변'으로 강조하고, 질문자는 추가 문의를 남길 수 있다.
@@ -12,7 +14,8 @@ import { ReplyForm } from './reply-form'
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", apos: "'" }
 const decodeEntities = (value: string) => value.replace(/&(amp|lt|gt|quot|#39|apos);/g, (_, name: string) => ENTITIES[name])
 
-export function ReplySection({ article, qna, signedIn }: { article: ArticleItem; qna: boolean; signedIn: boolean }) {
+export function ReplySection({ article, qna, user }: { article: ArticleItem; qna: boolean; user: CurrentUser | null }) {
+  const signedIn = Boolean(user)
   const replies = repliesOf(article)
   const label = qna ? '추가 문의' : '댓글'
   const here = `/articles/${article.id}`
@@ -25,14 +28,22 @@ export function ReplySection({ article, qna, signedIn }: { article: ArticleItem;
         <ul className="mt-4 space-y-3">
           {replies.map((reply) => {
             const answer = qna && isOperatorAnswer(article, reply)
+            const { canEdit, canDelete } = replyPermissions(user, reply)
             return (
-              <li key={reply.id} className={`card px-4 py-4${answer ? ' ring-1 ring-accent/40' : ''}`}>
-                <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-faint">
+              <ReplyItem
+                key={reply.id}
+                id={reply.id}
+                highlight={answer}
+                content={decodeEntities(reply.content ?? '')}
+                canEdit={canEdit}
+                canDelete={canDelete}
+                updateAction={updateReply.bind(null, article.id, reply.id)}
+                deleteAction={deleteReply.bind(null, article.id, reply.id)}
+                meta={<>
                   {answer ? <span className="chip">운영진 답변</span> : <span className="text-muted">{qna ? '추가 문의' : reply.maskedAuthor ?? '회원'}</span>}
                   <span>{formatEventDate(reply.createdDate)}</span>
-                </p>
-                <p className="mt-2 whitespace-pre-line break-words text-sm leading-6">{decodeEntities(reply.content ?? '')}</p>
-              </li>
+                </>}
+              />
             )
           })}
         </ul>
