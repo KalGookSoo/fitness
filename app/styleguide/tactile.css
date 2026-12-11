@@ -1,0 +1,106 @@
+/*
+ * 프리웨이트 연구소 촉감형(뉴스큐어모피즘) 디자인 토큰 — 스타일가이드 확인용.
+ * 규칙: 너비·여백·크기는 짝수 px만 쓴다(선 표현용 1px만 예외). 모바일 우선, 320px부터 지원.
+ * 승인되면 이 토큰을 globals.css로 옮겨 모든 화면에 적용한다.
+ */
+.tactile {
+  /* 색 */
+  --t-bg: #1a1a1a;          /* 바탕(사이트 배경색) */
+  --t-raised: #202020;      /* 올라온 표면: 카드·버튼 */
+  --t-inset: #151515;       /* 파인 표면: 입력창·트랙 */
+  --t-pressed: #121212;     /* 눌린 표면 */
+  --t-line: rgb(255 255 255 / .06);
+  --t-text: #e8e6e3;
+  --t-text-2: #a3a09b;
+  --t-text-3: #6e6b67;
+  --t-accent: #c8643c;      /* 포인트: 구리 주황(사이트 메인 컬러) */
+  --t-accent-hover: #d2724a;
+  --t-accent-pressed: #a8522f;
+  --t-on-accent: #fff6f0;
+  --t-success: #5a9e6f;
+  --t-danger: #c8503c;
+  --t-warning: #c8963c;
+
+  /* 그림자 한 쌍: 위는 밝게, 아래는 어둡게 */
+  --t-hi: rgb(255 255 255 / .05);
+  --t-lo: rgb(0 0 0 / .55);
+  --t-elev-1: 0 -2px 4px var(--t-hi), 0 2px 4px var(--t-lo), inset 0 1px 0 rgb(255 255 255 / .04);
+  --t-elev-2: 0 -2px 6px var(--t-hi), 0 4px 8px var(--t-lo), inset 0 1px 0 rgb(255 255 255 / .05);
+  --t-elev-3: 0 -4px 8px var(--t-hi), 0 6px 12px var(--t-lo), inset 0 1px 0 rgb(255 255 255 / .05);
+  --t-elev-4: 0 -4px 10px var(--t-hi), 0 8px 16px var(--t-lo), inset 0 1px 0 rgb(255 255 255 / .06);
+  --t-elev-5: 0 -6px 12px var(--t-hi), 0 10px 32px rgb(0 0 0 / .65), inset 0 1px 0 rgb(255 255 255 / .06);
+  --t-inset-shadow: inset 0 2px 4px rgb(0 0 0 / .6), inset 0 -1px 0 rgb(255 255 255 / .04);
+  --t-pressed-shadow: inset 0 4px 8px rgb(0 0 0 / .65), inset 0 -1px 0 rgb(255 255 255 / .03);
+
+  /* 곡률 */
+  --t-r-sm: 4px;
+  --t-r-md: 8px;
+  --t-r-lg: 16px;
+  --t-r-full: 9999px;
+
+  background: var(--t-bg);
+  color: var(--t-text);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.tactile .t-surface-base { background: var(--t-bg); box-shadow: var(--t-elev-1); }
+.tactile .t-surface-raised { background: var(--t-raised); box-shadow: var(--t-elev-2); }
+.tactile .t-surface-inset { background: var(--t-inset); box-shadow: var(--t-inset-shadow); }
+.tactile .t-surface-pressed { background: var(--t-pressed); box-shadow: var(--t-pressed-shadow); }
+
+.tactile .t-card { border-radius: var(--t-r-lg); background: var(--t-raised); box-shadow: var(--t-elev-2); }
+
+/* 버튼: 높이 44(기본)·36(작게). 누르면 안으로 들어간다 */
+.tactile .t-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 0; border-radius: var(--t-r-full); background: var(--t-raised); box-shadow: var(--t-elev-2); color: var(--t-text); font-size: 14px; font-weight: 600; cursor: pointer; transition: box-shadow .15s, background .15s, transform .15s; }
+.tactile .t-btn:hover { background: #242424; }
+.tactile .t-btn:active, .tactile .t-btn.is-pressed { background: var(--t-pressed); box-shadow: var(--t-pressed-shadow); transform: translateY(2px); }
+.tactile .t-btn:focus-visible { outline: 2px solid var(--t-accent); outline-offset: 2px; }
+.tactile .t-btn:disabled { opacity: .4; box-shadow: none; cursor: not-allowed; transform: none; }
+.tactile .t-btn-primary { background: linear-gradient(180deg, #d2724a, #b8582f); color: var(--t-on-accent); box-shadow: 0 -2px 4px var(--t-hi), 0 4px 10px rgb(0 0 0 / .55), inset 0 1px 0 rgb(255 255 255 / .2); }
+.tactile .t-btn-primary:hover { background: linear-gradient(180deg, #da7c54, #c2613a); }
+.tactile .t-btn-primary:active, .tactile .t-btn-primary.is-pressed { background: var(--t-accent-pressed); box-shadow: inset 0 4px 8px rgb(0 0 0 / .4); }
+.tactile .t-btn-sm { min-height: 36px; padding: 0 16px; font-size: 12px; }
+
+/* 입력창: 파인 표면 */
+.tactile .t-field { width: 100%; min-height: 44px; padding: 0 16px; border: 1px solid transparent; border-radius: var(--t-r-md); background: var(--t-inset); box-shadow: var(--t-inset-shadow); color: var(--t-text); font: inherit; outline: none; }
+.tactile .t-field::placeholder { color: var(--t-text-3); }
+.tactile .t-field:focus { border-color: var(--t-accent); }
+.tactile .t-field.is-error { border-color: var(--t-danger); }
+
+/* 스위치·체크 */
+.tactile .t-switch { position: relative; display: inline-block; width: 52px; height: 28px; border-radius: var(--t-r-full); background: var(--t-inset); box-shadow: var(--t-inset-shadow); }
+.tactile .t-switch::after { content: ''; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: #3a3a3a; box-shadow: var(--t-elev-1); transition: left .15s, background .15s; }
+.tactile .t-switch.is-on { background: rgb(200 100 60 / .35); }
+.tactile .t-switch.is-on::after { left: 28px; background: var(--t-accent); }
+.tactile .t-check { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: var(--t-r-sm); background: var(--t-inset); box-shadow: var(--t-inset-shadow); color: var(--t-accent); }
+.tactile .t-check.is-on { background: var(--t-raised); box-shadow: var(--t-elev-1); }
+
+/* 탭·페이지 */
+.tactile .t-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--t-r-full); background: var(--t-inset); box-shadow: var(--t-inset-shadow); }
+.tactile .t-tab { min-height: 32px; padding: 0 14px; border: 0; border-radius: var(--t-r-full); background: transparent; color: var(--t-text-2); font-size: 12px; font-weight: 600; }
+.tactile .t-tab.is-active { background: var(--t-accent); color: var(--t-on-accent); box-shadow: 0 2px 6px rgb(0 0 0 / .5), inset 0 1px 0 rgb(255 255 255 / .2); }
+.tactile .t-page { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--t-raised); box-shadow: var(--t-elev-1); color: var(--t-text-2); font-size: 12px; font-weight: 600; }
+.tactile .t-page.is-active { background: var(--t-accent); color: var(--t-on-accent); }
+
+/* 칩·배지 */
+.tactile .t-badge { display: inline-flex; align-items: center; min-height: 20px; padding: 0 8px; border-radius: var(--t-r-full); font-size: 12px; font-weight: 600; line-height: 20px; }
+.tactile .t-badge-accent { background: rgb(200 100 60 / .18); color: #e08a62; }
+.tactile .t-badge-muted { background: var(--t-inset); box-shadow: var(--t-inset-shadow); color: var(--t-text-2); }
+.tactile .t-badge-success { background: rgb(90 158 111 / .18); color: #7cc092; }
+.tactile .t-badge-danger { background: rgb(200 80 60 / .18); color: #e2806c; }
+
+/* 목록 행 */
+.tactile .t-list { overflow: hidden; border-radius: var(--t-r-lg); background: var(--t-raised); box-shadow: var(--t-elev-2); }
+.tactile .t-list > * + * { border-top: 1px solid var(--t-line); }
+.tactile .t-row { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 16px; }
+
+/* 알림·진행 */
+.tactile .t-alert { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid rgb(200 150 60 / .35); border-radius: var(--t-r-md); background: rgb(200 150 60 / .1); color: #e0b46a; font-size: 14px; }
+.tactile .t-toast { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 16px; border-radius: var(--t-r-md); background: var(--t-raised); box-shadow: var(--t-elev-4); }
+.tactile .t-progress { height: 12px; border-radius: var(--t-r-full); background: var(--t-inset); box-shadow: var(--t-inset-shadow); overflow: hidden; }
+.tactile .t-progress > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(180deg, #d2724a, #b0532e); }
+
+.tactile .t-h1 { font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.02em; }
+.tactile .t-h2 { font-size: 18px; line-height: 26px; font-weight: 600; }
+.tactile .t-label { font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: .04em; color: var(--t-text-3); }
