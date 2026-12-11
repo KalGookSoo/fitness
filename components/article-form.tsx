@@ -59,20 +59,20 @@ export function ArticleForm({ action, cancelHref, maxImages, submitLabel }: Prop
 
   return (
     <form onSubmit={submit} className="mt-8 space-y-6">
-      {error ? <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{error}</p> : null}
+      {error ? <p role="alert" className="border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-300">{error}</p> : null}
       <label className="block">
-        <span className="text-sm font-bold">제목</span>
-        <input name="title" required maxLength={30} defaultValue={state.title} placeholder="제목 (30자까지)" className="mt-2 w-full rounded-xl border border-black/15 bg-white px-4 py-3 outline-none focus:border-[#f2b705] focus:ring-2 focus:ring-[#f2b705]/30" />
+        <span className="bracket font-mono text-[0.7rem] uppercase tracking-wider text-paper/55">제목</span>
+        <input name="title" required maxLength={30} defaultValue={state.title} placeholder="제목 (30자까지)" className="mt-2 w-full border border-white/16 bg-[#111] px-4 py-3 text-lg outline-none placeholder:text-paper/30 focus:border-accent" />
       </label>
       <div>
-        <span className="text-sm font-bold">내용 <span className="font-normal text-black/50">(사진 최대 {maxImages}장, 동영상은 유튜브 주소)</span></span>
+        <span className="font-mono text-[0.7rem] uppercase tracking-wider text-paper/55"><span className="bracket">내용</span> <span className="normal-case text-paper/40">사진 최대 {maxImages}장, 동영상은 유튜브 주소</span></span>
         <div className="mt-2">
           <RichTextEditor initialContent="" label="내용" disabled={busy} onChange={setContent} onImageAdd={(url, file) => images.current.set(url, file)} />
         </div>
       </div>
-      <div className="flex justify-end gap-2">
-        <Link href={cancelHref} className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-bold hover:bg-black/5">취소</Link>
-        <button disabled={busy} className="rounded-full bg-[#f2b705] px-6 py-2.5 text-sm font-black hover:bg-[#ffc81a] disabled:opacity-60">{busy ? '올리는 중…' : submitLabel}</button>
+      <div className="flex justify-end gap-2 font-mono text-xs uppercase tracking-wider">
+        <Link href={cancelHref} className="border border-white/20 px-5 py-3 hover:border-accent hover:text-accent">취소</Link>
+        <button disabled={busy} className="bg-accent px-6 py-3 uppercase text-ink hover:bg-paper disabled:opacity-60">{busy ? '올리는 중…' : `${submitLabel} [+]`}</button>
       </div>
     </form>
   )

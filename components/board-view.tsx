@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { fetchArticlePage, fetchCanCreate } from '../lib/articles'
 import { formatShortDate } from '../lib/format'
-import type { Category } from '../lib/site'
+import { categoryTypeLabel, type Category } from '../lib/site'
 
 function pageHref(categoryId: string, page: number) {
   return page > 0 ? `/categories/${categoryId}?page=${page + 1}` : `/categories/${categoryId}`
@@ -15,32 +15,36 @@ export async function BoardView({ category, page, signedIn }: { category: Catego
   ])
   const writeHref = `/categories/${category.id}/write`
   const qna = category.type === 'QNA'
+  const action = qna ? '문의하기' : '글쓰기'
+  const total = result?.page.totalElements ?? 0
   return (
     <>
-      <header className="mt-6 flex flex-wrap items-end justify-between gap-4 border-b-2 border-[#171717] pb-6">
-        <div>
-          <h1 className="text-3xl font-black tracking-tight sm:text-4xl">{category.name}</h1>
-          {category.description ? <p className="mt-3 leading-7 text-black/60">{category.description}</p> : null}
-          {qna ? <p className="mt-3 text-sm text-black/55">문의 글은 작성자 본인과 운영진만 볼 수 있어요.</p> : null}
+      <header className="mt-8 border-b border-white/25 pb-6">
+        <p className="bracket font-mono text-[0.7rem] uppercase tracking-wider text-paper/45">{categoryTypeLabel[category.type]}</p>
+        <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
+          <h1 className="font-display text-[clamp(2.6rem,11vw,4.5rem)] leading-[0.95]">{category.name}</h1>
+          {canCreate ? (
+            <Link href={writeHref} className="bg-accent px-5 py-3 font-mono text-xs font-medium uppercase tracking-wider text-ink hover:bg-paper">{action} [+]</Link>
+          ) : !signedIn ? (
+            <Link href={`/sign-in?next=${encodeURIComponent(writeHref)}`} className="border border-white/25 px-5 py-3 font-mono text-xs uppercase tracking-wider hover:border-accent hover:text-accent">로그인하고 {action}</Link>
+          ) : null}
         </div>
-        {canCreate ? (
-          <Link href={writeHref} className="rounded-full bg-[#f2b705] px-5 py-2.5 text-sm font-black hover:bg-[#ffc81a]">{qna ? '문의하기' : '글쓰기'}</Link>
-        ) : !signedIn ? (
-          <Link href={`/sign-in?next=${encodeURIComponent(writeHref)}`} className="rounded-full border border-black/20 px-5 py-2.5 text-sm font-bold hover:bg-black/5">로그인하고 {qna ? '문의하기' : '글쓰기'}</Link>
-        ) : null}
+        {category.description ? <p className="mt-4 max-w-xl leading-7 text-paper/60">{category.description}</p> : null}
+        {qna ? <p className="mt-3 text-sm text-paper/50">문의 글은 작성자 본인과 운영진만 볼 수 있어요.</p> : null}
       </header>
 
       {!result ? (
-        <p className="py-16 text-center text-black/55">글 목록을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>
+        <p className="py-16 text-center text-paper/55">글 목록을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>
       ) : result.content.length === 0 ? (
-        <p className="py-16 text-center text-black/55">{qna && !signedIn ? '로그인하면 내가 남긴 문의를 볼 수 있어요.' : '아직 글이 없어요. 첫 글을 남겨 보세요.'}</p>
+        <p className="py-16 text-center text-paper/55">{qna && !signedIn ? '로그인하면 내가 남긴 문의를 볼 수 있어요.' : '아직 글이 없어요. 첫 글을 남겨 보세요.'}</p>
       ) : (
-        <ul className="divide-y divide-black/10">
-          {result.content.map((article) => (
+        <ul className="divide-y divide-white/10 border-b border-white/10">
+          {result.content.map((article, index) => (
             <li key={article.id}>
-              <Link href={`/articles/${article.id}`} className="flex flex-col gap-1 py-4 hover:text-[#9a7300] sm:flex-row sm:items-baseline sm:gap-4">
-                <span className="min-w-0 flex-1 truncate text-base font-bold">{article.fixed ? <span className="mr-2 rounded bg-[#171717] px-1.5 py-0.5 text-[0.65rem] text-white">공지</span> : null}{article.title || '제목 없음'}</span>
-                <span className="shrink-0 text-xs text-black/45">{[article.maskedAuthor, formatShortDate(article.createdDate)].filter(Boolean).join(' · ')}</span>
+              <Link href={`/articles/${article.id}`} className="group grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 gap-y-1 py-4 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:items-baseline">
+                <span className="row-span-2 font-mono text-xs text-paper/35 sm:row-span-1">{article.fixed ? <span className="text-accent">[공지]</span> : String(total - result.page.number * result.page.size - index).padStart(2, '0')}</span>
+                <span className="truncate text-base font-medium group-hover:text-accent">{article.title || '제목 없음'}</span>
+                <span className="font-mono text-[0.7rem] text-paper/40">{[article.maskedAuthor, formatShortDate(article.createdDate)].filter(Boolean).join(' · ')}</span>
               </Link>
             </li>
           ))}
@@ -48,10 +52,10 @@ export async function BoardView({ category, page, signedIn }: { category: Catego
       )}
 
       {result && result.page.totalPages > 1 ? (
-        <nav aria-label="페이지" className="mt-8 flex items-center justify-center gap-2 text-sm font-bold">
-          {page > 0 ? <Link href={pageHref(category.id, page - 1)} className="rounded-full border border-black/15 px-4 py-2 hover:bg-black/5">이전</Link> : null}
-          <span className="px-3 text-black/55">{page + 1} / {result.page.totalPages}</span>
-          {page + 1 < result.page.totalPages ? <Link href={pageHref(category.id, page + 1)} className="rounded-full border border-black/15 px-4 py-2 hover:bg-black/5">다음</Link> : null}
+        <nav aria-label="페이지" className="mt-8 flex items-center justify-center gap-4 font-mono text-xs uppercase">
+          {page > 0 ? <Link href={pageHref(category.id, page - 1)} className="border border-white/20 px-4 py-2 hover:border-accent hover:text-accent">[←] 이전</Link> : null}
+          <span className="text-paper/50">{page + 1} / {result.page.totalPages}</span>
+          {page + 1 < result.page.totalPages ? <Link href={pageHref(category.id, page + 1)} className="border border-white/20 px-4 py-2 hover:border-accent hover:text-accent">다음 [→]</Link> : null}
         </nav>
       ) : null}
     </>
