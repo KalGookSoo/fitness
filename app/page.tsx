@@ -188,7 +188,8 @@ function SiteFooter({ site }: { site: Site }) {
         <p className="text-base font-black text-white">{site.name}</p>
         {site.description ? <p>{site.description}</p> : null}
         {site.contactNumber ? <p>문의 {site.contactNumber}</p> : null}
-        <p className="mt-4 text-xs text-white/40">© {site.name} · {site.domainName}</p>
+        <p className="mt-4 flex gap-4 text-xs"><Link href="/privacy" className="font-bold text-white/80 hover:text-white">개인정보 처리방침</Link></p>
+        <p className="text-xs text-white/40">© {site.name} · {site.domainName}</p>
       </div>
     </footer>
   )

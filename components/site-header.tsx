@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { fetchCurrentUser } from '../lib/auth'
 import { attachmentUrl, buildMenu, categoryHref, fetchSite, type MenuItem } from '../lib/site'
 
 function MenuLink({ item, className }: { item: MenuItem; className: string }) {
@@ -6,23 +7,46 @@ function MenuLink({ item, className }: { item: MenuItem; className: string }) {
 }
 
 /** 사이트 이름과 카테고리 메뉴. 메뉴 그룹(NONE)은 하위 메뉴를 펼쳐 보여 준다. */
+/** 로그인 상태: 회원이면 내 정보·로그아웃, 아니면 로그인 버튼. */
+async function AccountMenu({ siteId }: { siteId: string }) {
+  const user = await fetchCurrentUser(siteId)
+  if (!user) return <Link href="/sign-in" className="shrink-0 rounded-full bg-[#171717] px-4 py-2 text-sm font-bold text-white hover:bg-black">로그인</Link>
+  return (
+    <div className="flex shrink-0 items-center gap-1 text-sm font-semibold">
+      <Link href="/me" className="rounded-full border border-black/15 px-3 py-2 hover:bg-black/5 sm:hidden">내 정보</Link>
+      <Link href="/me" className="hidden max-w-32 truncate rounded-full px-3 py-2 hover:bg-black/5 sm:block">{user.username}님</Link>
+      <form action="/auth/sign-out" method="post" className="hidden sm:block"><button className="rounded-full border border-black/15 px-3 py-2 hover:bg-black/5">로그아웃</button></form>
+    </div>
+  )
+}
+
+/** 사이트 정보를 못 불러와도 페이지 전체가 깨지지 않도록 이름만 보이는 헤더. */
+function FallbackHeader() {
+  return (
+    <header className="border-b border-black/10">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center px-5"><Link href="/" className="text-lg font-black tracking-tight">프리웨이트 연구소</Link></div>
+    </header>
+  )
+}
+
 export async function SiteHeader() {
-  const site = await fetchSite()
+  const site = await fetchSite().catch(() => null)
+  if (!site) return <FallbackHeader />
   const menu = buildMenu(site.categories)
   return (
     <header className="sticky top-0 z-30 border-b border-black/10 bg-[#ededeb]/90 backdrop-blur">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-5">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5">
+        <Link href="/" className="flex min-w-0 items-center gap-2.5">
           {site.profileImage ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={attachmentUrl(site.profileImage)} alt="" className="size-9 rounded-lg object-cover" />
+            <img src={attachmentUrl(site.profileImage)} alt="" className="size-9 shrink-0 rounded-lg object-cover" />
           ) : (
-            <span className="flex size-9 items-center justify-center rounded-lg bg-[#f2b705] font-black">{site.name.slice(0, 1)}</span>
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#f2b705] font-black">{site.name.slice(0, 1)}</span>
           )}
-          <span className="text-lg font-black tracking-tight">{site.name}</span>
+          <span className="truncate text-lg font-black tracking-tight">{site.name}</span>
         </Link>
 
-        <nav aria-label="사이트 메뉴" className="ml-auto hidden md:block">
+        <nav aria-label="사이트 메뉴" className="ml-auto hidden lg:block">
           <ul className="flex items-center gap-1 text-sm font-semibold">
             {menu.map((item) => (
               <li key={item.id} className="group relative">
@@ -47,7 +71,10 @@ export async function SiteHeader() {
           </ul>
         </nav>
 
-        <details className="relative ml-auto md:hidden">
+        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+        <AccountMenu siteId={site.id} />
+
+        <details className="relative lg:hidden">
           <summary className="flex cursor-pointer list-none items-center rounded-full border border-black/15 px-4 py-2 text-sm font-semibold [&::-webkit-details-marker]:hidden">메뉴</summary>
           <nav aria-label="사이트 메뉴" className="absolute right-0 top-full mt-2 w-64 rounded-2xl border border-black/10 bg-white p-3 shadow-xl">
             <ul className="space-y-1 text-sm">
@@ -66,6 +93,7 @@ export async function SiteHeader() {
             </ul>
           </nav>
         </details>
+        </div>
       </div>
     </header>
   )
