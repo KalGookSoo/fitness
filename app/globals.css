@@ -38,3 +38,4 @@ body {
 .static-content hr { border-color: color-mix(in srgb, var(--foreground) 18%, transparent); }
 .static-content table { width: 100%; border-collapse: collapse; }
 .static-content th, .static-content td { border: 1px solid color-mix(in srgb, var(--foreground) 18%, transparent); padding: 0.5rem; }
+.static-content.ss-content { --ss-accent: #9a7300; }

@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { fetchStaticContent } from "../../../lib/static-content";
 import { sanitizeContent } from "../../../lib/sanitize-content";
+import { StaticContentEnhancer } from "../../../lib/static-content-enhancer";
+import "../../ss-blocks.css";
 
 type PageProps = { params: Promise<{ categoryId: string }> };
 
@@ -25,14 +27,16 @@ async function StaticContent({ params }: PageProps) {
       {page.articles.length === 0 ? (
         <p className="py-16 text-center opacity-60">아직 준비 중인 페이지입니다.</p>
       ) : (
-        page.articles.map((article) => (
-          <section
-            key={article.id}
-            aria-label={article.title}
-            className="static-content border-b border-current/15 py-8 last:border-b-0"
-            dangerouslySetInnerHTML={{ __html: sanitizeContent(article.content ?? "") }}
-          />
-        ))
+        <StaticContentEnhancer>
+          {page.articles.map((article) => (
+            <section
+              key={article.id}
+              aria-label={article.title}
+              className="static-content ss-content border-b border-current/15 py-8 last:border-b-0"
+              dangerouslySetInnerHTML={{ __html: sanitizeContent(article.content ?? "") }}
+            />
+          ))}
+        </StaticContentEnhancer>
       )}
     </>
   );
