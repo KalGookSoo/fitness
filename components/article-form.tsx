@@ -58,21 +58,21 @@ export function ArticleForm({ action, cancelHref, maxImages, submitLabel }: Prop
   }
 
   return (
-    <form onSubmit={submit} className="mt-8 space-y-6">
-      {error ? <p role="alert" className="border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-300">{error}</p> : null}
+    <form onSubmit={submit} className="mt-6 space-y-5">
+      {error ? <p role="alert" className="alert-error">{error}</p> : null}
       <label className="block">
-        <span className="bracket font-mono text-[0.7rem] uppercase tracking-wider text-paper/55">제목</span>
-        <input name="title" required maxLength={30} defaultValue={state.title} placeholder="제목 (30자까지)" className="mt-2 w-full border border-white/16 bg-[#111] px-4 py-3 text-lg outline-none placeholder:text-paper/30 focus:border-accent" />
+        <span className="text-[13px] font-medium text-muted">제목</span>
+        <input name="title" required maxLength={30} defaultValue={state.title} placeholder="제목 (30자까지)" className="field mt-1.5" />
       </label>
       <div>
-        <span className="font-mono text-[0.7rem] uppercase tracking-wider text-paper/55"><span className="bracket">내용</span> <span className="normal-case text-paper/40">사진 최대 {maxImages}장, 동영상은 유튜브 주소</span></span>
-        <div className="mt-2">
+        <span className="text-[13px] font-medium text-muted">내용 <span className="font-normal text-faint">· 사진 최대 {maxImages}장, 동영상은 유튜브 주소</span></span>
+        <div className="mt-1.5">
           <RichTextEditor initialContent="" label="내용" disabled={busy} onChange={setContent} onImageAdd={(url, file) => images.current.set(url, file)} />
         </div>
       </div>
-      <div className="flex justify-end gap-2 font-mono text-xs uppercase tracking-wider">
-        <Link href={cancelHref} className="border border-white/20 px-5 py-3 hover:border-accent hover:text-accent">취소</Link>
-        <button disabled={busy} className="bg-accent px-6 py-3 uppercase text-ink hover:bg-paper disabled:opacity-60">{busy ? '올리는 중…' : `${submitLabel} [+]`}</button>
+      <div className="grid grid-cols-[auto_1fr] gap-2 sm:flex sm:justify-end">
+        <Link href={cancelHref} className="btn-secondary">취소</Link>
+        <button disabled={busy} className="btn-primary sm:px-8">{busy ? '올리는 중…' : submitLabel}</button>
       </div>
     </form>
   )

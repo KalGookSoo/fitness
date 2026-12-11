@@ -29,18 +29,18 @@ async function CategoryContent({ params, searchParams }: PageProps) {
     return <BoardView category={category} page={page} signedIn={Boolean(user)} />
   }
   return (
-    <header className="mt-8 pb-8">
-      <h1 className="font-display text-[clamp(2.6rem,11vw,4.5rem)] leading-[0.95]">{category.name}</h1>
-      <p className="mt-8 border border-dashed border-white/20 p-10 text-center text-paper/55">이 메뉴는 준비 중이에요. 조금만 기다려 주세요.</p>
+    <header className="mt-4">
+      <h1 className="text-[22px] font-semibold tracking-tight">{category.name}</h1>
+      <p className="card mt-6 px-5 py-10 text-center text-sm text-muted">이 메뉴는 준비 중이에요. 조금만 기다려 주세요.</p>
     </header>
   )
 }
 
 export default function CategoryPage(props: PageProps) {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-10 sm:py-14">
-      <Link href="/" className="font-mono text-xs uppercase tracking-wider text-paper/50 hover:text-accent">[ ← 홈 ]</Link>
-      <Suspense fallback={<p className="py-16 text-center opacity-60" role="status">불러오는 중입니다.</p>}>
+    <main className="mx-auto w-full max-w-2xl flex-1 px-5 pb-16 pt-6 sm:pt-10">
+      <Link href="/" className="text-[13px] text-muted hover:text-paper">← 홈</Link>
+      <Suspense fallback={<p className="py-16 text-center text-sm text-muted" role="status">불러오는 중입니다.</p>}>
         <CategoryContent {...props} />
       </Suspense>
     </main>

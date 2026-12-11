@@ -17,24 +17,21 @@ export function ReplySection({ article, qna, signedIn }: { article: ArticleItem;
   const label = qna ? '추가 문의' : '댓글'
   const here = `/articles/${article.id}`
   return (
-    <section id="replies" aria-label={qna ? '답변' : '댓글'} className="scroll-mt-24 border-t border-white/25 py-8">
-      <h2 className="flex items-baseline gap-3">
-        <span className="font-display text-3xl leading-none">{qna ? <>답<span className="text-accent">변</span></> : <>댓<span className="text-accent">글</span></>}</span>
-        <span className="font-mono text-xs text-paper/45">[{String(replies.length).padStart(2, '0')}]</span>
-      </h2>
+    <section id="replies" aria-label={qna ? '답변' : '댓글'} className="scroll-mt-20 border-t border-line py-6">
+      <h2 className="text-[15px] font-semibold">{qna ? '답변' : '댓글'} <span className="font-normal text-faint">{replies.length}</span></h2>
       {replies.length === 0 ? (
-        <p className="mt-6 border border-dashed border-white/20 p-6 text-center text-sm text-paper/50">{qna ? '아직 답변이 없어요. 운영진이 확인하고 답해 드릴게요.' : '아직 댓글이 없어요.'}</p>
+        <p className="card mt-3 px-5 py-6 text-center text-sm text-muted">{qna ? '아직 답변이 없어요. 운영진이 확인하고 답해 드릴게요.' : '아직 댓글이 없어요.'}</p>
       ) : (
-        <ul className="mt-6 space-y-3">
+        <ul className="mt-3 space-y-2">
           {replies.map((reply) => {
             const answer = qna && isOperatorAnswer(article, reply)
             return (
-              <li key={reply.id} className={answer ? 'border-l-4 border-accent bg-accent/[0.07] p-4 sm:p-5' : 'border-b border-white/10 pb-4'}>
-                <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.7rem] text-paper/50">
-                  {answer ? <span className="bg-accent px-1.5 py-0.5 font-medium text-ink">운영진 답변</span> : <span className="text-paper/70">{qna ? '추가 문의' : reply.maskedAuthor ?? '회원'}</span>}
+              <li key={reply.id} className={`card px-4 py-3.5${answer ? ' ring-1 ring-accent/25' : ''}`}>
+                <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-faint">
+                  {answer ? <span className="chip">운영진 답변</span> : <span className="text-muted">{qna ? '추가 문의' : reply.maskedAuthor ?? '회원'}</span>}
                   <span>{formatEventDate(reply.createdDate)}</span>
                 </p>
-                <p className="mt-2 whitespace-pre-line break-words leading-7">{decodeEntities(reply.content ?? '')}</p>
+                <p className="mt-1.5 whitespace-pre-line break-words text-sm leading-6">{decodeEntities(reply.content ?? '')}</p>
               </li>
             )
           })}
@@ -43,7 +40,7 @@ export function ReplySection({ article, qna, signedIn }: { article: ArticleItem;
       {signedIn ? (
         <ReplyForm action={createReply.bind(null, article.id)} label={label} />
       ) : qna ? null : (
-        <Link href={`/sign-in?next=${encodeURIComponent(`${here}#replies`)}`} className="mt-6 inline-block border border-white/20 px-5 py-3 font-mono text-xs uppercase tracking-wider hover:border-accent hover:text-accent">로그인하고 댓글 쓰기</Link>
+        <Link href={`/sign-in?next=${encodeURIComponent(`${here}#replies`)}`} className="btn-secondary mt-3 w-full">로그인하고 댓글 쓰기</Link>
       )}
     </section>
   )
