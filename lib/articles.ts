@@ -12,7 +12,7 @@ export type ArticleItem = Readonly<{
   categoryId: string | null
   fixed: boolean | null
   attachments?: { id: string; name?: string | null; mimeType?: string | null }[] | null
-  replies?: unknown[] | null
+  replies?: { id: string; content: string | null; createdBy: string | null; maskedAuthor?: string | null; createdDate: string | null; parentId?: string | null; exposed?: boolean | null }[] | null
   views?: unknown[] | null
 }>
 

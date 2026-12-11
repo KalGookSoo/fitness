@@ -2,10 +2,14 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
+import { ReplySection } from '../../../components/reply-section'
 import { fetchArticleDetail } from '../../../lib/articles'
+import { fetchCurrentUser } from '../../../lib/auth'
 import { findCategory } from '../../../lib/categories'
 import { formatEventDate } from '../../../lib/format'
+import { isAnswered } from '../../../lib/replies'
 import { sanitizeContent } from '../../../lib/sanitize-content'
+import { fetchSite } from '../../../lib/site'
 import { StaticContentEnhancer } from '../../../lib/static-content-enhancer'
 import '../../ss-blocks.css'
 import '../../ss-theme.css'
@@ -32,14 +36,20 @@ async function Article({ params }: PageProps) {
   const { article, previousArticleId, nextArticleId } = result.detail
   const category = article.categoryId ? await findCategory(article.categoryId).catch(() => null) : null
   const listHref = category ? `/categories/${category.id}` : '/'
+  const qna = category?.type === 'QNA'
+  const user = await fetchCurrentUser((await fetchSite()).id).catch(() => null)
   return (
     <article className="mt-8">
       {category ? <Link href={listHref} className="bracket font-mono text-[0.7rem] uppercase tracking-wider text-accent hover:text-paper">{category.name}</Link> : null}
       <h1 className="mt-4 font-display text-[clamp(2.1rem,8vw,3.5rem)] leading-[1.05]">{article.title || '제목 없음'}</h1>
-      <p className="mt-4 border-b border-white/25 pb-6 font-mono text-xs text-paper/50">{[article.maskedAuthor, formatEventDate(article.createdDate)].filter(Boolean).join(' · ')}</p>
+      <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-white/25 pb-6 font-mono text-xs text-paper/50">
+        {qna ? (isAnswered(article) ? <span className="bg-accent px-1.5 py-0.5 text-ink">답변 완료</span> : <span className="border border-white/25 px-1.5 py-0.5 text-paper/70">답변 대기</span>) : null}
+        <span>{[article.maskedAuthor, formatEventDate(article.createdDate)].filter(Boolean).join(' · ')}</span>
+      </p>
       <StaticContentEnhancer className="py-8">
         <div className="static-content ss-content" dangerouslySetInnerHTML={{ __html: sanitizeContent(article.content ?? '') }} />
       </StaticContentEnhancer>
+      <ReplySection article={article} qna={qna} signedIn={Boolean(user)} />
       <nav aria-label="글 이동" className="flex items-center justify-between gap-2 border-t border-white/25 pt-6 font-mono text-xs uppercase">
         {previousArticleId ? <Link href={`/articles/${previousArticleId}`} className="border border-white/20 px-4 py-2.5 hover:border-accent hover:text-accent">[←] 이전 글</Link> : <span />}
         <Link href={listHref} className="bg-accent px-5 py-2.5 text-ink hover:bg-paper">목록</Link>
