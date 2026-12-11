@@ -11,14 +11,13 @@ const sections: { title: string; body: React.ReactNode }[] = [
 
 export default function PrivacyPage() {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-14">
-      <p className="bracket font-mono text-[0.7rem] uppercase tracking-wider text-paper/45">Privacy</p>
-      <h1 className="mt-4 font-display text-[clamp(2.4rem,10vw,4rem)] leading-[0.95]">개인정보<br /><span className="text-accent">처리방침</span></h1>
-      <p className="mt-5 text-sm text-paper/55">프리웨이트 연구소는 이용자의 개인정보를 소중히 다루며, 서비스에 꼭 필요한 이메일 주소만 받습니다.</p>
-      <div className="mt-10 divide-y divide-white/10 border-y border-white/25 text-sm leading-7 text-paper/75 [&_strong]:text-paper [&_ul]:list-disc [&_ul]:pl-5">
+    <main className="mx-auto w-full max-w-2xl flex-1 px-5 py-10">
+      <h1 className="text-[22px] font-semibold tracking-tight">개인정보 처리방침</h1>
+      <p className="mt-1 text-sm text-muted">프리웨이트 연구소는 이용자의 개인정보를 소중히 다루며, 서비스에 꼭 필요한 이메일 주소만 받습니다.</p>
+      <div className="card mt-6 divide-y divide-line text-sm leading-7 text-muted [&_strong]:font-medium [&_strong]:text-paper [&_ul]:list-disc [&_ul]:pl-5">
         {sections.map((section) => (
-          <section key={section.title} className="py-6">
-            <h2 className="mb-2 text-base font-bold text-paper">{section.title}</h2>
+          <section key={section.title} className="px-5 py-5">
+            <h2 className="mb-1 text-[15px] font-semibold text-paper">{section.title}</h2>
             {section.body}
           </section>
         ))}
