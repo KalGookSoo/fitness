@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { fetchArticlePage, fetchCanCreate } from '../lib/articles'
 import { formatShortDate } from '../lib/format'
+import { isAnswered, repliesOf } from '../lib/replies'
 import { categoryTypeLabel, type Category } from '../lib/site'
 
 function pageHref(categoryId: string, page: number) {
@@ -43,7 +44,11 @@ export async function BoardView({ category, page, signedIn }: { category: Catego
             <li key={article.id}>
               <Link href={`/articles/${article.id}`} className="group grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 gap-y-1 py-4 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:items-baseline">
                 <span className="row-span-2 font-mono text-xs text-paper/35 sm:row-span-1">{article.fixed ? <span className="text-accent">[공지]</span> : String(total - result.page.number * result.page.size - index).padStart(2, '0')}</span>
-                <span className="truncate text-base font-medium group-hover:text-accent">{article.title || '제목 없음'}</span>
+                <span className="flex min-w-0 items-baseline gap-2">
+                  {qna ? <span className={`shrink-0 font-mono text-[0.65rem] ${isAnswered(article) ? 'text-accent' : 'text-paper/40'}`}>[{isAnswered(article) ? '답변 완료' : '답변 대기'}]</span> : null}
+                  <span className="truncate text-base font-medium group-hover:text-accent">{article.title || '제목 없음'}</span>
+                  {!qna && repliesOf(article).length ? <span className="shrink-0 font-mono text-[0.7rem] text-accent">[{repliesOf(article).length}]</span> : null}
+                </span>
                 <span className="font-mono text-[0.7rem] text-paper/40">{[article.maskedAuthor, formatShortDate(article.createdDate)].filter(Boolean).join(' · ')}</span>
               </Link>
             </li>
