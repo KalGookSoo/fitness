@@ -8,6 +8,7 @@ import { fetchCurrentUser } from '../../../lib/auth'
 import { findCategory, isPostable } from '../../../lib/categories'
 import { fetchSite } from '../../../lib/site'
 import '../../ss-blocks.css'
+import '../../ss-theme.css'
 
 type PageProps = { params: Promise<{ categoryId: string }>; searchParams: Promise<{ page?: string }> }
 
@@ -28,9 +29,9 @@ async function CategoryContent({ params, searchParams }: PageProps) {
     return <BoardView category={category} page={page} signedIn={Boolean(user)} />
   }
   return (
-    <header className="mt-6 pb-8">
-      <h1 className="text-3xl font-black tracking-tight sm:text-4xl">{category.name}</h1>
-      <p className="mt-6 rounded-2xl border border-dashed border-black/20 p-10 text-center text-black/55">이 메뉴는 준비 중이에요. 조금만 기다려 주세요.</p>
+    <header className="mt-8 pb-8">
+      <h1 className="font-display text-[clamp(2.6rem,11vw,4.5rem)] leading-[0.95]">{category.name}</h1>
+      <p className="mt-8 border border-dashed border-white/20 p-10 text-center text-paper/55">이 메뉴는 준비 중이에요. 조금만 기다려 주세요.</p>
     </header>
   )
 }
@@ -38,7 +39,7 @@ async function CategoryContent({ params, searchParams }: PageProps) {
 export default function CategoryPage(props: PageProps) {
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-10 sm:py-14">
-      <Link href="/" className="text-sm font-semibold text-[#9a7300] hover:underline">← 홈</Link>
+      <Link href="/" className="font-mono text-xs uppercase tracking-wider text-paper/50 hover:text-accent">[ ← 홈 ]</Link>
       <Suspense fallback={<p className="py-16 text-center opacity-60" role="status">불러오는 중입니다.</p>}>
         <CategoryContent {...props} />
       </Suspense>

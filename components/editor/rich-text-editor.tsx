@@ -13,6 +13,7 @@ import { IMAGE_TYPES } from '../../lib/inline-images'
 import { EditorIcon } from './editor-icons'
 import { YoutubeVideo, youtubeId } from './youtube-video'
 import '../../app/ss-blocks.css'
+import '../../app/ss-theme.css'
 import '../../app/rich-editor.css'
 
 /** 표 크기 제한(seesaw-console과 같다). */

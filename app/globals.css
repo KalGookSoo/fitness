@@ -1,35 +1,50 @@
 @import "tailwindcss";
 
+/* 프리웨이트 연구소: 검정 바탕, 밝은 회백색 글자, 강조색은 브랜드 노랑 하나 */
 :root {
-  --background: #ededeb;
-  --foreground: #171717;
+  --background: #0b0b0b;
+  --foreground: #ededeb;
+  --accent: #f2b705;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: #0b0b0b;
+  --color-panel: #141414;
+  --color-paper: #ededeb;
+  --color-accent: #f2b705;
+  --font-sans: var(--font-body), -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --font-display: var(--font-anton), var(--font-black-han-sans), "Apple SD Gothic Neo", sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-family: var(--font-sans);
   word-break: keep-all;
 }
 
-/* 정적 컨텐츠 카테고리 본문(게시글 HTML) */
-.static-content { line-height: 1.8; }
+::selection { background: var(--accent); color: #0b0b0b; }
+
+/* 굵은 압축형 헤드라인. 영문은 Anton, 한글은 Black Han Sans */
+.font-display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; }
+
+/* [ 라벨 ] */
+.bracket::before { content: "[ "; }
+.bracket::after { content: " ]"; }
+
+/* 정적 컨텐츠·게시글 본문(게시글 HTML) */
+.static-content { line-height: 1.85; }
 .static-content > * + * { margin-top: 1rem; }
 .static-content h2 { font-size: 1.5rem; font-weight: 800; }
 .static-content h3 { font-size: 1.25rem; font-weight: 700; }
 .static-content ul { list-style: disc; padding-left: 1.5rem; }
 .static-content ol { list-style: decimal; padding-left: 1.5rem; }
-.static-content a { color: #b88a00; text-decoration: underline; }
-.static-content img, .static-content video { max-width: 100%; height: auto; border-radius: 0.5rem; }
-.static-content blockquote { padding-left: 1rem; border-left: 3px solid #f2b705; opacity: 0.8; }
-.static-content hr { border-color: color-mix(in srgb, var(--foreground) 18%, transparent); }
+.static-content a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+.static-content img, .static-content video { max-width: 100%; height: auto; }
+.static-content blockquote { padding-left: 1rem; border-left: 3px solid var(--accent); opacity: 0.8; }
+.static-content hr { border-color: rgb(255 255 255 / .15); }
 .static-content table { width: 100%; border-collapse: collapse; }
-.static-content th, .static-content td { border: 1px solid color-mix(in srgb, var(--foreground) 18%, transparent); padding: 0.5rem; }
-.static-content.ss-content { --ss-accent: #9a7300; }
+.static-content th, .static-content td { border: 1px solid rgb(255 255 255 / .15); padding: 0.5rem; }
