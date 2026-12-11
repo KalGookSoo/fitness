@@ -1,19 +1,22 @@
 /*
- * 프리웨이트 연구소 전용: 공통 블록 스타일(ss-blocks.css, 네 저장소 같은 사본)을 차콜 모노톤에 맞춰 덮어쓴다.
+ * 프리웨이트 연구소 전용: 공통 블록 스타일(ss-blocks.css, 네 저장소 같은 사본)을 촉감형 테마에 맞춰 덮어쓴다.
  * 공통 사본은 그대로 두고 여기서만 바꾼다. body를 붙여 불러오는 순서와 상관없이 이기게 한다.
  */
-body .ss-content { --ss-accent: #f2b705; --ss-accent-text: #121212; --ss-line: rgb(255 255 255 / .1); --ss-muted: #9b9b97; --ss-surface: #1c1c1e; }
+body .ss-content { --ss-accent: #c8643c; --ss-accent-text: #fff6f0; --ss-line: rgb(255 255 255 / .1); --ss-muted: #a3a09b; --ss-surface: #202020; }
 body .ss-content .ss-button,
 body .ss-gallery[data-layout="card"] .ss-gallery-item,
 body .ss-slide-controls button,
-body .ss-table-zoom { background: #1c1c1e; }
+body .ss-table-zoom { background: #202020; }
 body .ss-content .ss-button { border-color: transparent; border-radius: 1rem; }
-body .ss-content .ss-button:hover { background: #232326; border-color: transparent; }
-body .ss-content .ss-bar { border-radius: .875rem; }
+body .ss-content .ss-button:hover { background: #242424; border-color: transparent; }
+body .ss-content .ss-bar { border-radius: .5rem; }
 body .ss-bars[data-variant="line"] .ss-bar { border-color: rgb(255 255 255 / .14); color: inherit; }
-body .ss-table.is-zoomed { background: #121212; }
-body .ss-content pre { background: #1c1c1e; }
-body .ss-video-link, body .ss-video iframe, body .ss-slide, body .ss-slide-item img, body .ss-gallery-item img { border-radius: .875rem; }
+body .ss-table.is-zoomed { background: #1a1a1a; }
+body .ss-content pre { background: #202020; }
+body .ss-video-link, body .ss-video iframe, body .ss-slide, body .ss-slide-item img, body .ss-gallery-item img { border-radius: .5rem; }
 body .ss-map { border-color: transparent; border-radius: 1rem; }
 body .ss-content > * + * { margin-top: 1rem; }
 body .ss-content h2 + p, body .ss-content h3 + p { margin-top: .375rem; }
+/* 촉감형: 블록 버튼·막대는 올라온 면, 누르면 들어간다 */
+body .ss-content .ss-button, body .ss-content .ss-bar { box-shadow: 0 -0.125rem 0.375rem rgb(255 255 255 / .05), 0 0.25rem 0.5rem rgb(0 0 0 / .55), inset 0 1px 0 rgb(255 255 255 / .05); }
+body .ss-content .ss-button:active, body .ss-content .ss-bar:active { background: #121212; box-shadow: inset 0 0.25rem 0.5rem rgb(0 0 0 / .65); }

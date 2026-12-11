@@ -30,16 +30,16 @@ async function CategoryContent({ params, searchParams }: PageProps) {
   }
   return (
     <header className="mt-4">
-      <h1 className="text-[22px] font-semibold tracking-tight">{category.name}</h1>
-      <p className="card mt-6 px-5 py-10 text-center text-sm text-muted">이 메뉴는 준비 중이에요. 조금만 기다려 주세요.</p>
+      <h1 className="text-2xl font-semibold tracking-tight">{category.name}</h1>
+      <p className="inset mt-6 rounded-2xl px-6 py-10 text-center text-sm text-muted">이 메뉴는 준비 중이에요. 조금만 기다려 주세요.</p>
     </header>
   )
 }
 
 export default function CategoryPage(props: PageProps) {
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-5 pb-16 pt-6 sm:pt-10">
-      <Link href="/" className="text-[13px] text-muted hover:text-paper">← 홈</Link>
+    <main className="page-narrow flex-1 pb-16 pt-6 md:pt-10">
+      <Link href="/" className="inline-flex items-center gap-1 text-xs font-medium text-muted hover:text-paper">← 홈</Link>
       <Suspense fallback={<p className="py-16 text-center text-sm text-muted" role="status">불러오는 중입니다.</p>}>
         <CategoryContent {...props} />
       </Suspense>

@@ -58,21 +58,21 @@ export function ArticleForm({ action, cancelHref, maxImages, submitLabel }: Prop
   }
 
   return (
-    <form onSubmit={submit} className="mt-6 space-y-5">
+    <form onSubmit={submit} className="mt-6 space-y-6">
       {error ? <p role="alert" className="alert-error">{error}</p> : null}
       <label className="block">
-        <span className="text-[13px] font-medium text-muted">제목</span>
-        <input name="title" required maxLength={30} defaultValue={state.title} placeholder="제목 (30자까지)" className="field mt-1.5" />
+        <span className="eyebrow">제목</span>
+        <input name="title" required maxLength={30} defaultValue={state.title} placeholder="제목 (30자까지)" className="field mt-2" />
       </label>
       <div>
-        <span className="text-[13px] font-medium text-muted">내용 <span className="font-normal text-faint">· 사진 최대 {maxImages}장, 동영상은 유튜브 주소</span></span>
-        <div className="mt-1.5">
+        <span className="eyebrow">내용 <span className="font-normal tracking-normal">· 사진 최대 {maxImages}장, 동영상은 유튜브 주소</span></span>
+        <div className="mt-2">
           <RichTextEditor initialContent="" label="내용" disabled={busy} onChange={setContent} onImageAdd={(url, file) => images.current.set(url, file)} />
         </div>
       </div>
-      <div className="grid grid-cols-[auto_1fr] gap-2 sm:flex sm:justify-end">
+      <div className="grid grid-cols-[auto_1fr] gap-3 md:flex md:justify-end">
         <Link href={cancelHref} className="btn-secondary">취소</Link>
-        <button disabled={busy} className="btn-primary sm:px-8">{busy ? '올리는 중…' : submitLabel}</button>
+        <button disabled={busy} className="btn-primary md:px-8">{busy ? '올리는 중…' : submitLabel}</button>
       </div>
     </form>
   )

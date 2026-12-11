@@ -18,20 +18,20 @@ export function ReplySection({ article, qna, signedIn }: { article: ArticleItem;
   const here = `/articles/${article.id}`
   return (
     <section id="replies" aria-label={qna ? '답변' : '댓글'} className="scroll-mt-20 border-t border-line py-6">
-      <h2 className="text-[15px] font-semibold">{qna ? '답변' : '댓글'} <span className="font-normal text-faint">{replies.length}</span></h2>
+      <h2 className="text-lg font-semibold">{qna ? '답변' : '댓글'} <span className="font-normal text-faint">{replies.length}</span></h2>
       {replies.length === 0 ? (
-        <p className="card mt-3 px-5 py-6 text-center text-sm text-muted">{qna ? '아직 답변이 없어요. 운영진이 확인하고 답해 드릴게요.' : '아직 댓글이 없어요.'}</p>
+        <p className="inset mt-4 rounded-2xl px-6 py-6 text-center text-sm text-muted">{qna ? '아직 답변이 없어요. 운영진이 확인하고 답해 드릴게요.' : '아직 댓글이 없어요.'}</p>
       ) : (
-        <ul className="mt-3 space-y-2">
+        <ul className="mt-4 space-y-3">
           {replies.map((reply) => {
             const answer = qna && isOperatorAnswer(article, reply)
             return (
-              <li key={reply.id} className={`card px-4 py-3.5${answer ? ' ring-1 ring-accent/25' : ''}`}>
+              <li key={reply.id} className={`card px-4 py-4${answer ? ' ring-1 ring-accent/40' : ''}`}>
                 <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-faint">
                   {answer ? <span className="chip">운영진 답변</span> : <span className="text-muted">{qna ? '추가 문의' : reply.maskedAuthor ?? '회원'}</span>}
                   <span>{formatEventDate(reply.createdDate)}</span>
                 </p>
-                <p className="mt-1.5 whitespace-pre-line break-words text-sm leading-6">{decodeEntities(reply.content ?? '')}</p>
+                <p className="mt-2 whitespace-pre-line break-words text-sm leading-6">{decodeEntities(reply.content ?? '')}</p>
               </li>
             )
           })}
@@ -40,7 +40,7 @@ export function ReplySection({ article, qna, signedIn }: { article: ArticleItem;
       {signedIn ? (
         <ReplyForm action={createReply.bind(null, article.id)} label={label} />
       ) : qna ? null : (
-        <Link href={`/sign-in?next=${encodeURIComponent(`${here}#replies`)}`} className="btn-secondary mt-3 w-full">로그인하고 댓글 쓰기</Link>
+        <Link href={`/sign-in?next=${encodeURIComponent(`${here}#replies`)}`} className="btn-secondary mt-4 w-full">로그인하고 댓글 쓰기</Link>
       )}
     </section>
   )

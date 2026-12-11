@@ -27,7 +27,7 @@ async function Article({ params }: PageProps) {
   if (!result.ok) {
     if (result.status === 404 || result.status === 400) notFound()
     return (
-      <div className="card mt-6 px-5 py-10 text-center text-sm text-muted">
+      <div className="inset mt-6 flex flex-col items-center rounded-2xl px-6 py-10 text-center text-sm text-muted">
         <p>{result.status === 401 || result.status === 403 ? '이 글을 볼 권한이 없어요. 로그인하면 볼 수 있는 글일 수 있어요.' : '글을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.'}</p>
         {result.status === 401 || result.status === 403 ? <Link href={`/sign-in?next=${encodeURIComponent(`/articles/${(await params).articleId}`)}`} className="btn-primary mt-5">로그인</Link> : null}
       </div>
@@ -40,9 +40,9 @@ async function Article({ params }: PageProps) {
   const user = await fetchCurrentUser((await fetchSite()).id).catch(() => null)
   return (
     <article className="mt-4">
-      {category ? <Link href={listHref} className="text-[13px] text-muted hover:text-paper">{category.name}</Link> : null}
-      <h1 className="mt-1 text-[22px] font-semibold leading-snug tracking-tight">{article.title || '제목 없음'}</h1>
-      <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-line pb-5 text-xs text-faint">
+      {category ? <Link href={listHref} className="chip-muted hover:text-paper">{category.name}</Link> : null}
+      <h1 className="mt-3 text-2xl font-semibold leading-snug tracking-tight">{article.title || '제목 없음'}</h1>
+      <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-line pb-6 text-xs text-faint">
         {qna ? (isAnswered(article) ? <span className="chip">답변 완료</span> : <span className="chip-muted">답변 대기</span>) : null}
         <span>{[article.maskedAuthor, formatEventDate(article.createdDate)].filter(Boolean).join(' · ')}</span>
       </p>
@@ -50,10 +50,10 @@ async function Article({ params }: PageProps) {
         <div className="static-content ss-content" dangerouslySetInnerHTML={{ __html: sanitizeContent(article.content ?? '') }} />
       </StaticContentEnhancer>
       <ReplySection article={article} qna={qna} signedIn={Boolean(user)} />
-      <nav aria-label="글 이동" className="grid grid-cols-3 gap-2 border-t border-line pt-5 text-[13px]">
-        {previousArticleId ? <Link href={`/articles/${previousArticleId}`} className="btn-secondary px-3 py-2.5">이전 글</Link> : <span />}
-        <Link href={listHref} className="btn-secondary px-3 py-2.5">목록</Link>
-        {nextArticleId ? <Link href={`/articles/${nextArticleId}`} className="btn-secondary px-3 py-2.5">다음 글</Link> : <span />}
+      <nav aria-label="글 이동" className="grid grid-cols-3 gap-2 border-t border-line pt-6">
+        {previousArticleId ? <Link href={`/articles/${previousArticleId}`} className="btn-secondary btn-sm">이전 글</Link> : <span />}
+        <Link href={listHref} className="btn-secondary btn-sm">목록</Link>
+        {nextArticleId ? <Link href={`/articles/${nextArticleId}`} className="btn-secondary btn-sm">다음 글</Link> : <span />}
       </nav>
     </article>
   )
@@ -61,8 +61,8 @@ async function Article({ params }: PageProps) {
 
 export default function ArticlePage(props: PageProps) {
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-5 pb-16 pt-6 sm:pt-10">
-      <Link href="/" className="text-[13px] text-muted hover:text-paper">← 홈</Link>
+    <main className="page-narrow flex-1 pb-16 pt-6 md:pt-10">
+      <Link href="/" className="inline-flex items-center gap-1 text-xs font-medium text-muted hover:text-paper">← 홈</Link>
       <Suspense fallback={<p className="py-16 text-center text-sm text-muted" role="status">불러오는 중입니다.</p>}>
         <Article {...props} />
       </Suspense>

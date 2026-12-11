@@ -21,28 +21,28 @@ export async function BoardView({ category, page, signedIn }: { category: Catego
     <>
       <header className="mt-4 flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="text-[22px] font-semibold tracking-tight">{category.name}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">{category.name}</h1>
           {category.description ? <p className="mt-1 text-sm text-muted">{category.description}</p> : null}
           {qna ? <p className="mt-1 text-xs text-faint">문의 글은 작성자 본인과 운영진만 볼 수 있어요.</p> : null}
         </div>
         {canCreate ? (
-          <Link href={writeHref} className="btn-primary shrink-0 px-4 py-2.5 text-[13px]">{action}</Link>
+          <Link href={writeHref} className="btn-primary btn-sm shrink-0">{action}</Link>
         ) : !signedIn ? (
-          <Link href={`/sign-in?next=${encodeURIComponent(writeHref)}`} className="btn-secondary shrink-0 px-4 py-2.5 text-[13px]">로그인</Link>
+          <Link href={`/sign-in?next=${encodeURIComponent(writeHref)}`} className="btn-secondary btn-sm shrink-0">로그인</Link>
         ) : null}
       </header>
 
       {!result ? (
-        <p className="card mt-6 px-5 py-10 text-center text-sm text-muted">글 목록을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>
+        <p className="inset mt-6 rounded-2xl px-6 py-10 text-center text-sm text-muted">글 목록을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>
       ) : result.content.length === 0 ? (
-        <p className="card mt-6 px-5 py-10 text-center text-sm text-muted">{qna && !signedIn ? '로그인하면 내가 남긴 문의를 볼 수 있어요.' : '아직 글이 없어요. 첫 글을 남겨 보세요.'}</p>
+        <p className="inset mt-6 rounded-2xl px-6 py-10 text-center text-sm text-muted">{qna && !signedIn ? '로그인하면 내가 남긴 문의를 볼 수 있어요.' : '아직 글이 없어요. 첫 글을 남겨 보세요.'}</p>
       ) : (
-        <ul className="card mt-6 divide-y divide-line overflow-hidden">
+        <ul className="list mt-6">
           {result.content.map((article) => {
             const replyCount = repliesOf(article).length
             return (
               <li key={article.id}>
-                <Link href={`/articles/${article.id}`} className="flex items-center gap-3 px-4 py-3.5 transition hover:bg-card-hover">
+                <Link href={`/articles/${article.id}`} className="row">
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-2">
                       {article.fixed ? <span className="chip-muted shrink-0">공지</span> : null}
@@ -60,10 +60,10 @@ export async function BoardView({ category, page, signedIn }: { category: Catego
       )}
 
       {result && result.page.totalPages > 1 ? (
-        <nav aria-label="페이지" className="mt-6 flex items-center justify-center gap-2 text-[13px]">
-          {page > 0 ? <Link href={pageHref(category.id, page - 1)} className="btn-secondary px-4 py-2">이전</Link> : null}
-          <span className="px-2 text-faint">{page + 1} / {result.page.totalPages}</span>
-          {page + 1 < result.page.totalPages ? <Link href={pageHref(category.id, page + 1)} className="btn-secondary px-4 py-2">다음</Link> : null}
+        <nav aria-label="페이지" className="mt-6 flex items-center justify-center gap-3 text-sm">
+          {page > 0 ? <Link href={pageHref(category.id, page - 1)} className="btn-secondary btn-sm">이전</Link> : null}
+          <span className="inset rounded-full px-4 py-2 text-xs text-muted">{page + 1} / {result.page.totalPages}</span>
+          {page + 1 < result.page.totalPages ? <Link href={pageHref(category.id, page + 1)} className="btn-secondary btn-sm">다음</Link> : null}
         </nav>
       ) : null}
     </>

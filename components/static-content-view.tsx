@@ -10,11 +10,11 @@ export async function StaticContentView({ categoryId }: { categoryId: string }) 
   return (
     <>
       <header className="mt-4 border-b border-line pb-6">
-        <h1 className="text-[22px] font-semibold tracking-tight">{page.category.name}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{page.category.name}</h1>
         {page.category.description ? <p className="mt-1 text-sm text-muted">{page.category.description}</p> : null}
       </header>
       {page.articles.length === 0 ? (
-        <p className="card mt-6 px-5 py-10 text-center text-sm text-muted">아직 준비 중인 페이지입니다.</p>
+        <p className="inset mt-6 rounded-2xl px-6 py-10 text-center text-sm text-muted">아직 준비 중인 페이지입니다.</p>
       ) : (
         <StaticContentEnhancer>
           {page.articles.map((article) => (

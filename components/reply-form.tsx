@@ -14,7 +14,7 @@ export function ReplyForm({ action, label }: { action: (state: ReplyState, formD
         <textarea name="content" required maxLength={2000} rows={3} defaultValue={state.content} placeholder={`${label}을 남겨 주세요.`} className="field resize-y text-sm leading-6" />
       </label>
       <div className="mt-2 flex justify-end">
-        <button disabled={pending} className="btn-secondary px-4 py-2.5 text-[13px]">{pending ? '올리는 중…' : `${label} 남기기`}</button>
+        <button disabled={pending} className="btn-secondary btn-sm">{pending ? '올리는 중…' : `${label} 남기기`}</button>
       </div>
     </form>
   )
