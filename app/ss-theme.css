@@ -1,28 +1,19 @@
 /*
- * 프리웨이트 연구소 전용: 공통 블록 스타일(ss-blocks.css, 네 저장소 같은 사본)을 검정 바탕·각진 모서리로 덮어쓴다.
+ * 프리웨이트 연구소 전용: 공통 블록 스타일(ss-blocks.css, 네 저장소 같은 사본)을 차콜 모노톤에 맞춰 덮어쓴다.
  * 공통 사본은 그대로 두고 여기서만 바꾼다. body를 붙여 불러오는 순서와 상관없이 이기게 한다.
  */
-body .ss-content { --ss-accent: #f2b705; --ss-accent-text: #0b0b0b; --ss-line: rgb(255 255 255 / .14); --ss-muted: rgb(237 237 235 / .6); --ss-surface: #161616; }
+body .ss-content { --ss-accent: #f2b705; --ss-accent-text: #121212; --ss-line: rgb(255 255 255 / .1); --ss-muted: #9b9b97; --ss-surface: #1c1c1e; }
 body .ss-content .ss-button,
 body .ss-gallery[data-layout="card"] .ss-gallery-item,
 body .ss-slide-controls button,
-body .ss-table-zoom { background: #121212; }
-body .ss-table.is-zoomed { background: #0b0b0b; }
-body .ss-content img,
-body .ss-content pre,
-body .ss-content code,
-body .ss-content .ss-button,
-body .ss-content .ss-bar,
-body .ss-gallery-item img,
-body .ss-gallery[data-layout="card"] .ss-gallery-item,
-body .ss-slide,
-body .ss-slide-item img,
-body .ss-video-link,
-body .ss-video iframe,
-body .ss-map,
-body .ss-map-canvas,
-body .ss-content .ss-map-link { border-radius: 0; }
-body .ss-gallery[data-layout="circle"] .ss-gallery-item img { border-radius: 50%; }
-body .ss-content .ss-bar { text-transform: uppercase; letter-spacing: .02em; }
-body .ss-content pre { background: #161616; border: 1px solid rgb(255 255 255 / .1); }
-body .ss-video-link::after { background: #f2b705; color: #0b0b0b; }
+body .ss-table-zoom { background: #1c1c1e; }
+body .ss-content .ss-button { border-color: transparent; border-radius: 1rem; }
+body .ss-content .ss-button:hover { background: #232326; border-color: transparent; }
+body .ss-content .ss-bar { border-radius: .875rem; }
+body .ss-bars[data-variant="line"] .ss-bar { border-color: rgb(255 255 255 / .14); color: inherit; }
+body .ss-table.is-zoomed { background: #121212; }
+body .ss-content pre { background: #1c1c1e; }
+body .ss-video-link, body .ss-video iframe, body .ss-slide, body .ss-slide-item img, body .ss-gallery-item img { border-radius: .875rem; }
+body .ss-map { border-color: transparent; border-radius: 1rem; }
+body .ss-content > * + * { margin-top: 1rem; }
+body .ss-content h2 + p, body .ss-content h3 + p { margin-top: .375rem; }

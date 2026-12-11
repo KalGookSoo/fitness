@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
-/* 프리웨이트 연구소: 검정 바탕, 밝은 회백색 글자, 강조색은 브랜드 노랑 하나 */
+/*
+ * 프리웨이트 연구소: 모노톤(차콜 바탕·회색 단계) + 브랜드 노랑은 칩·주요 버튼에만 조금.
+ * 글꼴은 Noto Sans KR 한 종류, 크기 차이는 작게 두고 굵기와 색으로 강약을 준다.
+ */
 :root {
-  --background: #0b0b0b;
+  --background: #121212;
   --foreground: #ededeb;
   --accent: #f2b705;
 }
@@ -10,41 +13,53 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-ink: #0b0b0b;
-  --color-panel: #141414;
+  --color-ink: #121212;
+  --color-card: #1c1c1e;
+  --color-card-hover: #232326;
+  --color-line: rgb(255 255 255 / 0.08);
   --color-paper: #ededeb;
+  --color-muted: #9b9b97;
+  --color-faint: #6e6e6a;
   --color-accent: #f2b705;
-  --font-sans: var(--font-body), -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
-  --font-display: var(--font-anton), var(--font-black-han-sans), "Apple SD Gothic Neo", sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-sans: var(--font-noto), -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  font-size: 15px;
+  letter-spacing: -0.01em;
   word-break: keep-all;
 }
 
-::selection { background: var(--accent); color: #0b0b0b; }
+::selection { background: rgb(242 183 5 / .35); }
 
-/* 굵은 압축형 헤드라인. 영문은 Anton, 한글은 Black Han Sans */
-.font-display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; }
+@layer components {
+  .card { border-radius: 1rem; background: var(--color-card); }
+  .chip { display: inline-flex; align-items: center; gap: .25rem; border-radius: 999px; border: 1px solid rgb(242 183 5 / .35); background: rgb(242 183 5 / .1); padding: .125rem .5rem; color: var(--accent); font-size: .6875rem; font-weight: 600; line-height: 1.4; }
+  .chip-muted { display: inline-flex; align-items: center; border-radius: 999px; background: rgb(255 255 255 / .06); padding: .125rem .5rem; color: var(--color-muted); font-size: .6875rem; font-weight: 500; line-height: 1.4; }
+  .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: .375rem; border-radius: .875rem; background: var(--accent); padding: .75rem 1.25rem; color: #121212; font-size: .875rem; font-weight: 700; transition: filter .15s; }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-primary:disabled { opacity: .6; }
+  .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: .375rem; border-radius: .875rem; background: rgb(255 255 255 / .06); padding: .75rem 1.25rem; color: var(--foreground); font-size: .875rem; font-weight: 600; transition: background .15s; }
+  .btn-secondary:hover { background: rgb(255 255 255 / .1); }
+  .field { width: 100%; border-radius: .875rem; border: 1px solid rgb(255 255 255 / .08); background: var(--color-card); padding: .75rem 1rem; color: var(--foreground); outline: none; }
+  .field::placeholder { color: var(--color-faint); }
+  .field:focus { border-color: rgb(242 183 5 / .6); }
+  .alert-error { border-radius: .875rem; background: rgb(239 68 68 / .1); padding: .75rem 1rem; color: #fca5a5; font-size: .875rem; }
+}
 
-/* [ 라벨 ] */
-.bracket::before { content: "[ "; }
-.bracket::after { content: " ]"; }
-
-/* 정적 컨텐츠·게시글 본문(게시글 HTML) */
-.static-content { line-height: 1.85; }
-.static-content > * + * { margin-top: 1rem; }
-.static-content h2 { font-size: 1.5rem; font-weight: 800; }
-.static-content h3 { font-size: 1.25rem; font-weight: 700; }
+/* 게시글·정적 컨텐츠 본문 */
+.static-content { font-size: 1rem; line-height: 1.8; }
+.static-content > * + * { margin-top: .875rem; }
+.static-content h2 { font-size: 1.25rem; font-weight: 700; }
+.static-content h3 { font-size: 1.0625rem; font-weight: 700; }
 .static-content ul { list-style: disc; padding-left: 1.5rem; }
 .static-content ol { list-style: decimal; padding-left: 1.5rem; }
 .static-content a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
-.static-content img, .static-content video { max-width: 100%; height: auto; }
-.static-content blockquote { padding-left: 1rem; border-left: 3px solid var(--accent); opacity: 0.8; }
-.static-content hr { border-color: rgb(255 255 255 / .15); }
+.static-content img, .static-content video { max-width: 100%; height: auto; border-radius: .75rem; }
+.static-content blockquote { padding-left: 1rem; border-left: 2px solid rgb(255 255 255 / .2); color: var(--color-muted); }
+.static-content hr { border-color: rgb(255 255 255 / .1); }
 .static-content table { width: 100%; border-collapse: collapse; }
-.static-content th, .static-content td { border: 1px solid rgb(255 255 255 / .15); padding: 0.5rem; }
+.static-content th, .static-content td { border: 1px solid rgb(255 255 255 / .1); padding: 0.5rem; }

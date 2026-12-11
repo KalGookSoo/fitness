@@ -1,31 +1,31 @@
-/* 깃헙식 위지윅 편집기 (seesaw-console 편집기 스타일을 프리웨이트 연구소 검정 테마로 옮김) */
-.rich-editor { border: 1px solid rgb(255 255 255 / .16); background: #111; color: #ededeb; cursor: text; }
-.rich-editor:focus-within { border-color: #f2b705; }
+/* 깃헙식 위지윅 편집기 (seesaw-console 편집기 스타일을 프리웨이트 연구소 차콜 테마로 옮김) */
+.rich-editor { overflow: clip; border: 1px solid rgb(255 255 255 / .08); border-radius: .875rem; background: #1c1c1e; color: #ededeb; cursor: text; }
+.rich-editor:focus-within { border-color: rgb(242 183 5 / .6); }
 .rich-editor.is-disabled { opacity: .6; }
-.rich-editor-toolbar { position: sticky; top: 4rem; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: .125rem; padding: .375rem .5rem; border-bottom: 1px solid rgb(255 255 255 / .12); background: #181818; }
-.rich-editor-toolbar.is-table { position: static; background: #151515; }
-.rich-editor-heading { height: 1.875rem; margin-right: .25rem; padding: 0 .375rem; border: 1px solid transparent; background: transparent; color: inherit; font: inherit; font-size: .8125rem; cursor: pointer; }
-.rich-editor-heading option { background: #181818; color: #ededeb; }
-.rich-editor-heading:hover { border-color: rgb(255 255 255 / .2); }
-.rich-editor-tool { display: inline-grid; place-items: center; width: 1.875rem; height: 1.875rem; padding: 0; border: 0; background: transparent; color: #c9c9c4; cursor: pointer; }
-.rich-editor-tool:hover:not(:disabled) { background: rgb(255 255 255 / .1); color: #fff; }
-.rich-editor-tool.is-active { background: rgb(242 183 5 / .16); color: #f2b705; }
-.rich-editor-tool:focus-visible, .rich-editor-heading:focus-visible { outline: 2px solid #f2b705; outline-offset: 1px; }
+.rich-editor-toolbar { position: sticky; top: 3.5rem; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: .125rem; padding: .375rem .5rem; border-bottom: 1px solid rgb(255 255 255 / .08); background: #202023; }
+.rich-editor-toolbar.is-table { position: static; background: #1e1e21; }
+.rich-editor-heading { height: 1.875rem; margin-right: .25rem; padding: 0 .375rem; border: 1px solid transparent; border-radius: .5rem; background: transparent; color: inherit; font: inherit; font-size: .8125rem; cursor: pointer; }
+.rich-editor-heading option { background: #202023; color: #ededeb; }
+.rich-editor-heading:hover { background: rgb(255 255 255 / .06); }
+.rich-editor-tool { display: inline-grid; place-items: center; width: 1.875rem; height: 1.875rem; padding: 0; border: 0; border-radius: .5rem; background: transparent; color: #b5b5b0; cursor: pointer; }
+.rich-editor-tool:hover:not(:disabled) { background: rgb(255 255 255 / .08); color: #fff; }
+.rich-editor-tool.is-active { background: rgb(242 183 5 / .14); color: #f2b705; }
+.rich-editor-tool:focus-visible, .rich-editor-heading:focus-visible { outline: 2px solid rgb(242 183 5 / .6); outline-offset: 1px; }
 .rich-editor-tool:disabled { opacity: .3; cursor: not-allowed; }
-.rich-editor-divider { width: 1px; height: 1.25rem; margin: 0 .25rem; background: rgb(255 255 255 / .14); }
+.rich-editor-divider { width: 1px; height: 1.25rem; margin: 0 .25rem; background: rgb(255 255 255 / .1); }
 .rich-editor-spacer { flex: 1; }
-.rich-editor-table-size, .rich-editor-table-limit { margin-right: .5rem; color: rgb(237 237 235 / .55); font-size: .75rem; }
+.rich-editor-table-size, .rich-editor-table-limit { margin-right: .5rem; color: #9b9b97; font-size: .75rem; }
 .rich-editor-table-limit { color: #fbbf24; }
-.rich-editor-link { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem; padding: .5rem; border-bottom: 1px solid rgb(255 255 255 / .12); background: #141414; }
-.rich-editor-link input { flex: 1; min-width: 12rem; min-height: 2.25rem; padding: 0 .625rem; border: 1px solid rgb(255 255 255 / .18); background: #0b0b0b; color: inherit; font: inherit; font-size: .875rem; outline: none; }
-.rich-editor-link input:focus { border-color: #f2b705; }
-.rich-editor-link button { min-height: 2.25rem; padding: 0 .875rem; border: 1px solid rgb(255 255 255 / .2); background: transparent; color: inherit; font-size: .8125rem; font-weight: 700; cursor: pointer; }
-.rich-editor-link button.is-primary { border-color: #f2b705; background: #f2b705; color: #0b0b0b; }
-.rich-editor-link-hint { flex-basis: 100%; margin: 0; color: rgb(237 237 235 / .5); font-size: .75rem; }
+.rich-editor-link { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem; padding: .5rem; border-bottom: 1px solid rgb(255 255 255 / .08); background: #1c1c1e; }
+.rich-editor-link input { flex: 1; min-width: 12rem; min-height: 2.25rem; padding: 0 .75rem; border: 1px solid rgb(255 255 255 / .1); border-radius: .625rem; background: #121212; color: inherit; font: inherit; font-size: .875rem; outline: none; }
+.rich-editor-link input:focus { border-color: rgb(242 183 5 / .6); }
+.rich-editor-link button { min-height: 2.25rem; padding: 0 .875rem; border: 0; border-radius: .625rem; background: rgb(255 255 255 / .06); color: inherit; font-size: .8125rem; font-weight: 600; cursor: pointer; }
+.rich-editor-link button.is-primary { background: #f2b705; color: #121212; }
+.rich-editor-link-hint { flex-basis: 100%; margin: 0; color: #9b9b97; font-size: .75rem; }
 .rich-editor-link-error { flex-basis: 100%; margin: 0; color: #fca5a5; font-size: .75rem; }
 .rich-editor-content { min-height: 16rem; padding: 1rem; outline: none; }
-.rich-editor-content p.is-editor-empty:first-child::before { content: attr(data-placeholder); float: left; height: 0; color: rgb(237 237 235 / .35); pointer-events: none; }
-.rich-editor-content img.ProseMirror-selectednode, .rich-editor-content .ss-video.ProseMirror-selectednode { outline: 2px solid #f2b705; }
-.rich-editor-content .selectedCell { background: rgb(242 183 5 / .18) !important; }
+.rich-editor-content p.is-editor-empty:first-child::before { content: attr(data-placeholder); float: left; height: 0; color: #6e6e6a; pointer-events: none; }
+.rich-editor-content img.ProseMirror-selectednode, .rich-editor-content .ss-video.ProseMirror-selectednode { outline: 2px solid rgb(242 183 5 / .7); }
+.rich-editor-content .selectedCell { background: rgb(242 183 5 / .16) !important; }
 .rich-editor-content table { table-layout: fixed; }
 .rich-editor-content td, .rich-editor-content th { position: relative; min-width: 3rem; }
