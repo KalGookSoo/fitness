@@ -17,9 +17,9 @@ function Chevron() {
 
 function SectionHeader({ title, href }: { title: string; href?: string }) {
   return (
-    <div className="mb-3 flex items-baseline justify-between">
-      <h2 className="text-[15px] font-semibold">{title}</h2>
-      {href ? <Link href={href} className="text-[13px] text-muted hover:text-paper">전체 보기</Link> : null}
+    <div className="mb-4 flex items-baseline justify-between">
+      <h2 className="text-lg font-semibold">{title}</h2>
+      {href ? <Link href={href} className="text-xs font-medium text-muted hover:text-paper">전체 보기</Link> : null}
     </div>
   )
 }
@@ -29,19 +29,19 @@ function Hero({ site, about, community }: { site: Site; about?: MenuItem; commun
   const tags = splitTags(site.tags)
   return (
     <section>
-      <div className="relative isolate flex min-h-[21rem] flex-col justify-end overflow-hidden rounded-3xl bg-card p-6 sm:min-h-[24rem] sm:p-8">
+      <div className="card relative isolate flex min-h-[20rem] flex-col justify-end overflow-hidden p-6 md:min-h-[24rem] md:p-8">
         {site.backgroundImage ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={attachmentUrl(site.backgroundImage)} alt="" className="absolute inset-0 -z-10 size-full object-cover opacity-55 grayscale" />
+          <img src={attachmentUrl(site.backgroundImage)} alt="" className="absolute inset-0 -z-10 size-full object-cover opacity-50 grayscale" />
         ) : (
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_75%_20%,rgb(242_183_5/0.10),transparent_70%)]" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_80%_16%,rgb(200_100_60/0.14),transparent_70%)]" />
         )}
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-card via-card/70 to-transparent" />
-        {tags.length ? <p className="flex flex-wrap gap-1.5">{tags.slice(0, 3).map((tag) => <span key={tag} className="chip">#{tag}</span>)}</p> : null}
-        <h1 className="mt-4 max-w-xl text-[26px] font-semibold leading-[1.3] tracking-tight sm:text-[32px]">{site.intro || site.name}</h1>
+        {tags.length ? <p className="flex flex-wrap gap-2">{tags.slice(0, 3).map((tag) => <span key={tag} className="chip">#{tag}</span>)}</p> : null}
+        <h1 className="mt-4 max-w-xl text-[1.75rem] font-semibold leading-[1.3] tracking-tight md:text-[2rem]">{site.intro || site.name}</h1>
         {site.content ? <p className="mt-3 max-w-md text-sm leading-6 text-muted">{site.content}</p> : null}
       </div>
-      <div className="mt-3 grid gap-2 sm:flex">
+      <div className="mt-4 grid gap-3 md:flex">
         {community ? <Link href={categoryHref(community)} className="btn-primary">커뮤니티 둘러보기</Link> : null}
         {about ? <Link href={categoryHref(about)} className="btn-secondary">{about.name}</Link> : null}
       </div>
@@ -56,12 +56,12 @@ function RecentArticles({ items, href }: { items: readonly RecentItem[]; href?: 
     <section>
       <SectionHeader title="최근 글" href={href} />
       {items.length === 0 ? (
-        <p className="card px-5 py-8 text-center text-sm text-muted">아직 글이 없어요. 첫 글을 남겨 보세요.</p>
+        <p className="inset rounded-2xl px-6 py-8 text-center text-sm text-muted">아직 글이 없어요. 첫 글을 남겨 보세요.</p>
       ) : (
-        <ul className="space-y-2">
+        <ul className="list">
           {items.map(({ article, board }) => (
             <li key={article.id}>
-              <Link href={`/articles/${encodeURIComponent(article.id)}`} className="card flex items-center gap-3 px-4 py-3.5 transition hover:bg-card-hover">
+              <Link href={`/articles/${encodeURIComponent(article.id)}`} className="row">
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-medium">{article.title || '제목 없음'}</span>
                   <span className="mt-0.5 block truncate text-xs text-faint">{[board.name, article.maskedAuthor].filter(Boolean).join(' · ')}</span>
@@ -81,17 +81,17 @@ function UpcomingEvents({ events, href }: { events: readonly { event: EventSumma
     <section>
       <SectionHeader title="다가오는 일정" href={href} />
       {events.length === 0 ? (
-        <p className="card px-5 py-8 text-center text-sm text-muted">다가오는 일정이 없어요.</p>
+        <p className="inset rounded-2xl px-6 py-8 text-center text-sm text-muted">다가오는 일정이 없어요.</p>
       ) : (
-        <ul className="space-y-2">
+        <ul className="list">
           {events.map(({ event, schedule }) => {
             const { month, day } = monthDay(event.dtStart)
             return (
               <li key={event.id}>
-                <Link href={categoryHref(schedule)} className="card flex items-center gap-4 px-4 py-3.5 transition hover:bg-card-hover">
-                  <span className="flex w-10 shrink-0 flex-col items-center leading-tight">
-                    <span className="text-[11px] text-faint">{month}</span>
-                    <span className="text-lg font-semibold">{day}</span>
+                <Link href={categoryHref(schedule)} className="row gap-4">
+                  <span className="inset flex size-12 shrink-0 flex-col items-center justify-center leading-tight">
+                    <span className="text-[0.625rem] font-semibold text-faint">{month}</span>
+                    <span className="text-base font-bold text-accent-text">{day}</span>
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-medium">{event.title || '제목 없는 일정'}</span>
@@ -113,10 +113,10 @@ function Explore({ items, parents }: { items: readonly MenuItem[]; parents: Map<
   return (
     <section>
       <SectionHeader title="둘러보기" />
-      <ul className="card divide-y divide-line overflow-hidden">
+      <ul className="list">
         {items.map((item) => (
           <li key={item.id}>
-            <Link href={categoryHref(item)} className="flex items-center gap-3 px-4 py-3.5 transition hover:bg-card-hover">
+            <Link href={categoryHref(item)} className="row">
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-medium">{item.name}</span>
                 {item.description ? <span className="mt-0.5 block truncate text-xs text-faint">{item.description}</span> : null}
@@ -134,9 +134,9 @@ function Explore({ items, parents }: { items: readonly MenuItem[]; parents: Map<
 function Inquiry({ inquiry }: { inquiry?: MenuItem }) {
   if (!inquiry) return null
   return (
-    <section className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+    <section className="card flex flex-col gap-4 p-6 md:flex-row md:items-center md:justify-between">
       <div>
-        <h2 className="text-[15px] font-semibold">궁금한 점이 있나요?</h2>
+        <h2 className="text-lg font-semibold">궁금한 점이 있나요?</h2>
         <p className="mt-1 text-sm text-muted">이용 문의, 제휴, 신고는 {inquiry.name}로 남겨 주세요.</p>
       </div>
       <Link href={categoryHref(inquiry)} className="btn-secondary shrink-0">{inquiry.name}</Link>
@@ -147,8 +147,8 @@ function Inquiry({ inquiry }: { inquiry?: MenuItem }) {
 function SiteFooter({ site }: { site: Site }) {
   return (
     <footer className="mt-16 border-t border-line">
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-1 px-5 py-8 text-xs text-faint">
-        <p className="text-[13px] font-medium text-muted">{site.name}</p>
+      <div className="page flex flex-col gap-1 py-8 text-xs text-faint">
+        <p className="text-sm font-medium text-muted">{site.name}</p>
         {site.description ? <p>{site.description}</p> : null}
         {site.contactNumber ? <p>문의 {site.contactNumber}</p> : null}
         <p className="mt-3 flex gap-4"><Link href="/privacy" className="text-muted hover:text-paper">개인정보 처리방침</Link><span>© {site.domainName}</span></p>
@@ -159,7 +159,7 @@ function SiteFooter({ site }: { site: Site }) {
 
 async function Home() {
   const site = await fetchSite().catch(() => null)
-  if (!site) return <p className="mx-auto max-w-xl px-5 py-24 text-center text-muted">사이트 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>
+  if (!site) return <p className="page py-24 text-center text-muted">사이트 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>
   const menu = buildMenu(site.categories)
   const items = flattenMenu(menu)
   const parents = new Map(menu.flatMap((group) => group.children.map((child) => [child.id, group.name] as const)))
@@ -177,9 +177,9 @@ async function Home() {
 
   return (
     <>
-      <div className="mx-auto w-full max-w-5xl space-y-10 px-5 pt-5 sm:pt-8">
+      <div className="page space-y-10 pt-6 md:pt-8">
         <Hero site={site} about={firstOf('STATIC_CONTENT')} community={community} />
-        <div className="grid gap-10 lg:grid-cols-2">
+        <div className="grid gap-10 md:grid-cols-2 md:gap-8">
           <RecentArticles items={recentItems} href={community ? categoryHref(community) : undefined} />
           {schedules.length ? <UpcomingEvents events={upcoming} href={categoryHref(schedules[0])} /> : null}
         </div>
@@ -194,7 +194,7 @@ async function Home() {
 export default function HomePage() {
   return (
     <main className="flex flex-1 flex-col">
-      <Suspense fallback={<div className="mx-auto mt-8 h-[21rem] w-[calc(100%-2.5rem)] max-w-5xl animate-pulse rounded-3xl bg-card" />}>
+      <Suspense fallback={<div className="page pt-6 md:pt-8"><div className="card h-[20rem] animate-pulse md:h-[24rem]" /></div>}>
         <Home />
       </Suspense>
     </main>
