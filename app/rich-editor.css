@@ -29,3 +29,5 @@
 .rich-editor-content .selectedCell { background: rgb(200 100 60 / .16) !important; }
 .rich-editor-content table { table-layout: fixed; }
 .rich-editor-content td, .rich-editor-content th { position: relative; min-width: 3rem; }
+.rich-editor-content video { display: block; max-width: 100%; border-radius: .5rem; }
+.rich-editor-content video.ProseMirror-selectednode { outline: 2px solid rgb(200 100 60 / .7); }

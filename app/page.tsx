@@ -131,15 +131,14 @@ function Explore({ items, parents }: { items: readonly MenuItem[]; parents: Map<
   )
 }
 
-function Inquiry({ inquiry }: { inquiry?: MenuItem }) {
-  if (!inquiry) return null
+function Inquiry() {
   return (
     <section className="card flex flex-col gap-4 p-6 md:flex-row md:items-center md:justify-between">
       <div>
         <h2 className="text-lg font-semibold">궁금한 점이 있나요?</h2>
-        <p className="mt-1 text-sm text-muted">이용 문의, 제휴, 신고는 {inquiry.name}로 남겨 주세요.</p>
+        <p className="mt-1 text-sm text-muted">이용 문의, 제휴, 신고는 1:1 문의로 남겨 주세요.</p>
       </div>
-      <Link href={categoryHref(inquiry)} className="btn-secondary shrink-0">{inquiry.name}</Link>
+      <Link href="/inquiry" className="btn-secondary shrink-0">1:1 문의</Link>
     </section>
   )
 }
@@ -184,7 +183,7 @@ async function Home() {
           {schedules.length ? <UpcomingEvents events={upcoming} href={categoryHref(schedules[0])} /> : null}
         </div>
         <Explore items={items} parents={parents} />
-        <Inquiry inquiry={firstOf('QNA')} />
+        <Inquiry />
       </div>
       <SiteFooter site={site} />
     </>

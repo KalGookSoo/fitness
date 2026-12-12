@@ -9,8 +9,9 @@ import { TaskItem, TaskList } from '@tiptap/extension-list'
 import TextAlign from '@tiptap/extension-text-align'
 import { Placeholder } from '@tiptap/extensions'
 import { useEffect, useRef, useState } from 'react'
-import { IMAGE_TYPES } from '../../lib/inline-images'
+import { IMAGE_TYPES, VIDEO_TYPES } from '../../lib/inline-images'
 import { EditorIcon } from './editor-icons'
+import { InlineVideo } from './inline-video'
 import { YoutubeVideo, youtubeId } from './youtube-video'
 import '../../app/ss-blocks.css'
 import '../../app/ss-theme.css'
@@ -26,6 +27,8 @@ type RichTextEditorProps = {
   onChange: (html: string) => void
   /** 새로 넣은 이미지. 저장할 때 blob: 주소 순서대로 inlineImages로 보낸다. */
   onImageAdd: (blobUrl: string, file: File) => void
+  /** 동영상 파일을 받는 화면에서만 준다. 저장할 때 blob: 주소 순서대로 inlineVideos로 보낸다. */
+  onVideoAdd?: (blobUrl: string, file: File) => void
 }
 
 function Tool({ label, shortcut, active, disabled, onClick, icon }: { label: string; shortcut?: string; active?: boolean; disabled?: boolean; onClick: () => void; icon: string }) {
@@ -52,8 +55,9 @@ const htmlOf = (editor: Editor) => editor.isEmpty ? '' : editor.getHTML().replac
  * seesaw-console 정적 컨텐츠 편집기와 같은 깃헙식 위지윅 편집기.
  * 결과는 서버(ArticleHtmlSanitizer)가 다시 정제한다.
  */
-export function RichTextEditor({ initialContent, label, disabled = false, onChange, onImageAdd }: RichTextEditorProps) {
+export function RichTextEditor({ initialContent, label, disabled = false, onChange, onImageAdd, onVideoAdd }: RichTextEditorProps) {
   const fileRef = useRef<HTMLInputElement>(null)
+  const videoFileRef = useRef<HTMLInputElement>(null)
   const linkRef = useRef<HTMLInputElement>(null)
   const [linkOpen, setLinkOpen] = useState(false)
   const [linkValue, setLinkValue] = useState('')
@@ -72,6 +76,7 @@ export function RichTextEditor({ initialContent, label, disabled = false, onChan
       StarterKit.configure({ link: { openOnClick: false, autolink: true, linkOnPaste: true, defaultProtocol: 'https' } }),
       Image,
       YoutubeVideo,
+      ...(onVideoAdd ? [InlineVideo] : []),
       TableKit.configure({ table: { resizable: false } }),
       TaskList,
       TaskItem.configure({ nested: true }),
@@ -124,13 +129,21 @@ export function RichTextEditor({ initialContent, label, disabled = false, onChan
 
   function addFiles(files: File[]) {
     const images = files.filter((file) => IMAGE_TYPES.includes(file.type))
-    if (!editor || images.length === 0) return false
+    const videos = onVideoAdd ? files.filter((file) => VIDEO_TYPES.includes(file.type)) : []
+    if (!editor || images.length + videos.length === 0) return false
     for (const file of images) {
       const url = URL.createObjectURL(file)
       onImageAdd(url, file)
-      editor.chain().focus().setImage({ src: url, alt: file.name.replace(/\.[^.]+$/, '') }).run()
+      // 방금 넣은 사진이나 동영상이 선택돼 있어도 지우지 않고 그 뒤에 넣는다
+      editor.chain().focus().insertContentAt(editor.state.selection.to, { type: 'image', attrs: { src: url, alt: file.name.replace(/\.[^.]+$/, '') } }).run()
+    }
+    for (const file of videos) {
+      const url = URL.createObjectURL(file)
+      onVideoAdd?.(url, file)
+      editor.chain().focus().insertContentAt(editor.state.selection.to, { type: 'inlineVideo', attrs: { src: url } }).run()
     }
     if (fileRef.current) fileRef.current.value = ''
+    if (videoFileRef.current) videoFileRef.current.value = ''
     return true
   }
   function openLink() {
@@ -205,11 +218,13 @@ export function RichTextEditor({ initialContent, label, disabled = false, onChan
       <Tool icon="table" label="표 넣기" disabled={off || state?.inTable} onClick={run((c) => c.insertTable({ rows: 3, cols: 3, withHeaderRow: true }))} />
       <Tool icon="image" label="이미지 넣기" disabled={off} onClick={() => fileRef.current?.click()} />
       <Tool icon="video" label="동영상 넣기(유튜브)" active={videoOpen} disabled={off} onClick={openVideo} />
+      {onVideoAdd ? <Tool icon="videoFile" label="동영상 파일 넣기" disabled={off} onClick={() => videoFileRef.current?.click()} /> : null}
       <Tool icon="hr" label="가로줄" disabled={off} onClick={run((c) => c.setHorizontalRule())} />
       <span className="rich-editor-spacer" />
       <Tool icon="undo" label="되돌리기" shortcut={`${mod}+Z`} disabled={off || !state?.canUndo} onClick={run((c) => c.undo())} />
       <Tool icon="redo" label="다시 실행" shortcut={`${mod}+Shift+Z`} disabled={off || !state?.canRedo} onClick={run((c) => c.redo())} />
       <input ref={fileRef} type="file" accept={IMAGE_TYPES.join(',')} multiple hidden onChange={(event) => addFiles(Array.from(event.target.files ?? []))} />
+      {onVideoAdd ? <input ref={videoFileRef} type="file" accept={VIDEO_TYPES.join(',')} multiple hidden onChange={(event) => addFiles(Array.from(event.target.files ?? []))} /> : null}
     </div>
     {showTable && <div className="rich-editor-toolbar is-table" role="toolbar" aria-label="표 편집">
       <span className="rich-editor-table-size">{size ? `${size.rows}행 × ${size.cols}열` : '표 안을 눌러 편집하세요'}</span>
